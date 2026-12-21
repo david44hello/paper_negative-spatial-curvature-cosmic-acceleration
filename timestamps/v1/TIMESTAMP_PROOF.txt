@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-21 09:53:11 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 0b7b26856d5e00921b6fd94cf11e014d8c0a9f81c3f13c8121d69cc1416dc0a0
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-21 09:53:05 UTC (signed by DigiCert, serial 0xD1E3F97C6440B17FF1B4D6CB938C838A; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-21 09:53 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981054 at 2026-12-21 11:26:44 UTC (block hash 0000000000000000000029830ba4c2fc20fa04505839437eb29c38e33548ccf8; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -28,8 +28,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 0b7b26856d5e00921b6fd94cf11e014d8c0a9f81c3f13c8121d69cc1416dc0a0) at 2026-12-21 09:53:05 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): negative_spatial_curvature_cosmic_acceleration_v1.pdf.tsr certifies negative_spatial_curvature_cosmic_acceleration_v1.pdf (SHA-256 10c9aef3fddda95d256b5309652067d19184c32fe6f60924d072b4181da7f2ec) at 2026-12-21 09:53:05 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 0b7b26856d5e00921b6fd94cf11e014d8c0a9f81c3f13c8121d69cc1416dc0a0) — Pending Bitcoin confirmation — submitted 2026-12-21 09:53 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): negative_spatial_curvature_cosmic_acceleration_v1.pdf.ots certifies negative_spatial_curvature_cosmic_acceleration_v1.pdf (SHA-256 10c9aef3fddda95d256b5309652067d19184c32fe6f60924d072b4181da7f2ec) — Pending Bitcoin confirmation — submitted 2026-12-21 09:53 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 0b7b26856d5e00921b6fd94cf11e014d8c0a9f81c3f13c8121d69cc1416dc0a0) — Confirmed in Bitcoin block #981054 at 2026-12-21 11:26:44 UTC (block 0000000000000000000029830ba4c2fc20fa04505839437eb29c38e33548ccf8).
+- OpenTimestamps (.ots): negative_spatial_curvature_cosmic_acceleration_v1.pdf.ots certifies negative_spatial_curvature_cosmic_acceleration_v1.pdf (SHA-256 10c9aef3fddda95d256b5309652067d19184c32fe6f60924d072b4181da7f2ec) — Confirmed in Bitcoin block #981054 at 2026-12-21 11:26:44 UTC (block 0000000000000000000029830ba4c2fc20fa04505839437eb29c38e33548ccf8).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
