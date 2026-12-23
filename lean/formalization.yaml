@@ -1,0 +1,406 @@
+version: v0.4
+project:
+  name: >-
+    Only negative spatial curvature unlocks cosmic acceleration without dark energy
+  description: >-
+    Theorems on the kinematic backreaction Q = (2/3) Var(theta) - <|sigma|^2> of irrotational dust
+    on closed Riemannian 3-manifolds. (1) An exact identity: Q is a ceiling in terms of the Ricci
+    curvature along the gradient of the expansion potential, minus two squares, with the cases of
+    equality. (2) For nonnegative Ricci curvature and mean density there is no positive backreaction,
+    and the scale factor a = V^(1/3) of the volume V does not accelerate. (3) Equality on Einstein manifolds, the unit 3-sphere with
+    its obstruction for the first mode, and a ceiling from the first eigenvalue. (4) The mean scalar
+    curvature of a conformally flat 3-torus is nonnegative, which gives the upper bound in the
+    corollary below. (5) A threshold for acceleration, and
+    explicit initial data on a 3-torus with positive density and deceleration parameter -1921/5476.
+    (6) A bound on compact domains with boundary, by Reilly's formula. (7) The bound for slices with
+    a momentum density. Corollary: on conformally flat 3-tori with positive density the supremum of Q
+    over 4 pi G times the mean density is 4. One sentence of (1) has Obata's theorem of 1962 as a hypothesis. All
+    other statements are proved without a cited input.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [gr-qc, math.DG]
+  msc2020: [83C05, 83F05, 53C21, 58J05]
+sources:
+- title: "Only Negative Spatial Curvature Unlocks Cosmic Acceleration Without Dark Energy"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25482472"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25482472
+  relationship: formalizes
+  note: >-
+    Preprint, December 21, 2026. The formalization covers Theorems 1 to 7 and Corollary 1. The
+    numbers are those of the first version (doi:10.5281/zenodo.25482473).
+- title: "openai/math, folder OAI/Yamabe"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math"
+  type: software
+  location: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: builds-on
+  note: >-
+    Lean library, Apache License 2.0, commit 25d68c071b4859f800ddbe07a3d51f37830104d2. The files in
+    the folder OAI supply connections, curvature, integration by parts and elliptic operators on
+    manifolds. REPAIRS.diff lists the changes for Lean 4.35.0. The statements do not use it.
+- title: "Certain conditions for a Riemannian manifold to be isometric with a sphere"
+  authors: [M. Obata]
+  id: "Obata 1962"
+  type: paper
+  relationship: background
+  note: >-
+    J. Math. Soc. Japan 14 (1962), 333-340. Theorem A for closed 3-manifolds is the hypothesis
+    Obata1962 of theorem_1_1_obata.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Only negative spatial curvature unlocks cosmic acceleration without dark energy
+  abstract: >-
+    Machine-checked proofs of an exact identity for the backreaction term in the averaged Einstein
+    equations of irrotational dust, and of its consequences: for positive mean density the
+    scale factor a = V^(1/3) of the volume V of a closed universe without dark energy accelerates
+    only if the Ricci curvature is negative on average along the gradient of the expansion potential. Explicit initial data with positive
+    density everywhere have the deceleration parameter -1921/5476.
+status:
+  completeness: complete
+  scope: >-
+    The compared theorems state Theorems 1 to 7 and Corollary 1 of the paper. Not formalized are
+    Proposition 1, the three remarks (after Theorems 4, 6 and 7), and the numerical sections.
+    RegistryChallenge.lean has one open proof for each compared theorem. No other file has open
+    proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The torus of Theorem 4 and Corollary 1 has any lattice. The number q of the explicit initial data
+    is defined by the averaged equations, not by a second derivative. Two rounded numbers of
+    Theorem 5 stand as bounds and as an exact fraction. The area integral of Theorem 6 is defined by
+    the coarea formula, and the divergence theorem is proved for it. The domain of Theorem 6 need not
+    be connected.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: CosmicBackreaction
+  statements:
+  - source: "Theorem 1, the volume average"
+    lean: CosmicBackreaction.volume_exists_unique
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      On every closed connected smooth Riemannian 3-manifold the Riemannian volume, the measure with
+      the density sqrt(det g) in the chart at every point, exists, is unique, finite and positive.
+  - source: "Theorem 1, the variance"
+    lean: CosmicBackreaction.variance_pos_iff
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Var(theta) > 0 holds exactly if the smooth function theta is not constant.
+  - source: "Theorem 1, the potential"
+    lean: CosmicBackreaction.theorem_1_potential
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      On every closed connected smooth Riemannian 3-manifold for every smooth theta the equation
+      Laplace(phi) = theta - <theta> has a smooth solution, unique up to a constant, and S is the
+      conformal Killing operator applied to its gradient.
+  - source: "Theorem 1 (1)"
+    lean: CosmicBackreaction.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For Var(theta) > 0: K is at most 2/3, that is d >= 0, with equality exactly if S = 0, that is
+      if the gradient of phi is a nontrivial conformal gradient field.
+  - source: "Theorem 1 (1), round spheres"
+    lean: CosmicBackreaction.theorem_1_1_obata
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If Var(theta) > 0, K = 2/3 and phi is an eigenfunction, the manifold is isometric to a round
+      3-sphere and the eigenvalue is 3/r^2. Hypothesis: Obata's theorem of 1962 for closed
+      3-manifolds (Obata1962).
+  - source: "Theorem 1 (2), K < 2/3"
+    lean: CosmicBackreaction.theorem_1_2_strict
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If the momentum constraint has a smooth symmetric trace-free solution and Var(theta) > 0, then
+      K < 2/3, d > 0 and S is not zero.
+  - source: "Theorem 1 (2), exact identity and master bound"
+    lean: CosmicBackreaction.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For Var(theta) > 0 and a trace-free solution of the momentum constraint with a York
+      decomposition: the two parts are orthogonal, Q is the ceiling minus the mean squares of the
+      transverse part and of the longitudinal part minus S/(2d), and the inequalities hold with both
+      cases of equality.
+  - source: "Theorem 1 (2), last sentence"
+    lean: CosmicBackreaction.theorem_1_2_shear
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For Var(theta) > 0 and d > 0 the field S/(2d) is a trace-free tensor of the form LW, with L the
+      conformal Killing operator, and it solves the momentum constraint exactly if
+      div S = (4/3) d D(theta).
+  - source: "Theorem 1 (3)"
+    lean: CosmicBackreaction.theorem_1_3
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If the smooth function theta has Var(theta) = 0, then Q is minus the mean of the squared shear.
+  - source: "York decomposition, used in Theorems 1 and 2"
+    lean: CosmicBackreaction.york_decomposition
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Every smooth symmetric trace-free tensor field on a closed 3-manifold has a York
+      decomposition, and its two parts are unique.
+  - source: "The hypotheses of Theorem 1 (2) can be met"
+    lean: CosmicBackreaction.theorem_1_2_hypotheses
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      On every closed connected smooth Riemannian 3-manifold there are data that satisfy all
+      hypotheses of theorem_1_2.
+  - source: "Theorem 1 (1), warped spheres"
+    lean: CosmicBackreaction.theorem_1_1_warped
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For the metrics u(t)^2 g_0 on the 3-sphere, t the last coordinate, the function phi = F(t)
+      with F' = u^2 has S = 0 and K = 2/3.
+  - source: "Theorem 1 (1), not all of them are round"
+    lean: CosmicBackreaction.theorem_1_1_nonround
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The metric (2 + t)^2 g_0 on the 3-sphere is not isometric to a round sphere of any radius.
+  - source: "Title and abstract: positive backreaction needs negative curvature"
+    lean: CosmicBackreaction.negative_alignment_of_pos
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      On every closed slice with a trace-free solution of the momentum constraint of dust, Q > 0
+      requires Var(theta) > 0 and K < 0.
+  - source: "Section 2, effective deceleration parameter"
+    lean: CosmicBackreaction.deceleration_eq
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      In a dust spacetime with closed connected slices and zero cosmological constant: q = Omega_m/2
+      + 2 Omega_Q whenever H is not zero.
+  - source: "Theorem 2"
+    lean: CosmicBackreaction.theorem_2
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      In a dust spacetime with closed connected slices and zero cosmological constant: if the Ricci
+      tensor and the mean density are nonnegative, there is no positive backreaction,
+      the scale factor a = V^(1/3) of the volume V does not accelerate, and the lower bounds for q
+      hold where H is not zero.
+  - source: "Theorem 2, flat slices"
+    lean: CosmicBackreaction.theorem_2_flat
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If the Ricci tensor vanishes and the trace-free shear solves the momentum constraint, the
+      longitudinal shear is S/2 and Q is minus the mean square of the transverse shear.
+  - source: "Theorem 5 (1), the two forms of the threshold"
+    lean: CosmicBackreaction.theorem_5_1_threshold
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For all numbers K < 2/3 and M < (2/3) V the two printed conditions are equivalent.
+  - source: "Theorem 5 (1)"
+    lean: CosmicBackreaction.theorem_5_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      In a dust spacetime with closed connected slices and zero cosmological constant and positive
+      mean density, acceleration of the scale factor a = V^(1/3) of the volume V requires
+      Var(theta) > 0, K < 0, (2/3) Var(theta) > M and both forms of the threshold.
+  - source: "Theorem 3 (1)"
+    lean: CosmicBackreaction.theorem_3_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      On a closed Einstein 3-manifold every eigenmode with eigenvalue l > 0, l not 3k, has K = 2k/l,
+      and a purely longitudinal trace-free solution attains the ceiling, Q = -2k/(l - 3k)
+      Var(theta).
+  - source: "Theorem 3 (1), hyperbolic manifolds"
+    lean: CosmicBackreaction.theorem_3_1_hyperbolic
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For k = -1 and every eigenmode the longitudinal solution attains the ceiling, Q = 2/(l + 3)
+      Var(theta) > 0.
+  - source: "Theorem 3 (1), the unit 3-sphere"
+    lean: CosmicBackreaction.theorem_3_1_sphere
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The positive eigenvalues of minus the Laplacian are n(n+2), n >= 1. For n = 1 one has K = 2/3
+      and S = 0, and the momentum constraint has no trace-free solution. For n >= 2 the longitudinal
+      solution has Q = -2/(n(n+2) - 3) Var(theta) < 0.
+  - source: "Theorem 3 (2)"
+    lean: CosmicBackreaction.theorem_3_2
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If Var(theta) > 0 and the Ricci tensor is at least -kappa, kappa >= 0, then for a trace-free
+      solution of the momentum constraint Q is at most kappa/(lambda_1 + 3 kappa/2) Var(theta) minus
+      the mean square of the transverse shear.
+  - source: "Theorem 7"
+    lean: CosmicBackreaction.theorem_7
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The bound for slices with a momentum density j, for a trace-free solution of the momentum
+      constraint div sigma = (2/3) D(theta) - 8 pi G j, Var(theta) > 0 and K < 2/3, and the condition on J for Q > 0 when the Ricci tensor is
+      nonnegative.
+  - source: "Theorem 4"
+    lean: CosmicBackreaction.theorem_4
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a conformally flat metric on a 3-torus with any lattice the integral of the scalar
+      curvature is 8 times the energy of psi. It is nonnegative, and zero exactly if psi is
+      constant. Corollary 1 uses it for the upper bound.
+  - source: "Theorem 4, curvature parameter"
+    lean: CosmicBackreaction.theorem_4_omega
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For conformally flat data on a 3-torus with H != 0, Omega_R is at most zero.
+  - source: "Corollary 1"
+    lean: CosmicBackreaction.corollary_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Over all smooth dust data with positive density on conformally flat 3-tori the supremum of
+      Q/(4 pi G <rho>) is 4, for all lattices together and for the torus [0, 2 pi)^3 alone.
+  - source: "Theorem 5 (2)"
+    lean: CosmicBackreaction.theorem_5_2
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The explicit data on the torus [0, 2 pi)^3 satisfy the momentum constraint, have positive
+      density and expansion everywhere, and all printed averages. The minimum of
+      16 pi G rho lies between 33.735 and 33.745, and Q divided by the ceiling is 313172173/319642149.
+  - source: "Theorem 6, the boundary integral"
+    lean: CosmicBackreaction.boundaryIntegral_tendsto
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The limit over thin layers that defines the area integral exists for every function that is
+      continuous near the boundary.
+  - source: "Theorem 6, the volume"
+    lean: CosmicBackreaction.volume_exists_unique'
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The Riemannian volume exists and is unique on every second countable 3-manifold, and compact
+      sets have finite volume.
+  - source: "Theorem 6, the divergence theorem"
+    lean: CosmicBackreaction.boundaryIntegral_gauss
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every smooth vector field the boundary integral of its normal component is the volume
+      integral of its divergence.
+  - source: "Theorem 6"
+    lean: CosmicBackreaction.theorem_6
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      On a compact domain with smooth boundary, for Var(theta) > 0 and a trace-free solution of the
+      momentum constraint: K + H is at most 2/3, with equality exactly if S = 0, which forces B =
+      -(2/3) Var(theta), and the bound for Q holds if K + H < 2/3.
+  - source: "Theorem 6, sources of positive regional backreaction"
+    lean: CosmicBackreaction.theorem_6_sources
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If the Ricci tensor is nonnegative on the domain and Var(theta) > 0, then for a trace-free
+      solution of the momentum constraint Q > 0 requires B < 0 or H < 0.
+  - source: "Theorem 6, flat domains"
+    lean: CosmicBackreaction.theorem_6_flat
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If the domain is flat, Var(theta) > 0 and the tangential gradient of phi vanishes on the
+      boundary, then for a trace-free solution of the momentum constraint K = H = B = 0 and Q is at
+      most zero.
+  - source: "Theorem 6, regional acceleration"
+    lean: CosmicBackreaction.theorem_6_acceleration
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a comoving domain in a dust spacetime acceleration of the regional scale factor
+      a = V^(1/3), with V the volume of the domain, requires Q > 4 pi G <rho>.
+  - source: "Theorem 6, spherically symmetric balls"
+    lean: CosmicBackreaction.theorem_6_ball
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      On a ball in flat space with radial theta the gradient of every Neumann potential vanishes on
+      the boundary sphere.
+  - source: "Theorem 6, regular radial flow"
+    lean: CosmicBackreaction.theorem_6_radial
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a smooth radial solution on a ball in flat space Q = 0.
+  - source: "Buchert's averaged equations"
+    lean: CosmicBackreaction.buchert_slice
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      In a dust spacetime with closed connected slices and zero cosmological constant: H is a third
+      of the mean expansion, and 3 a''/a = -4 pi G <rho> + Q.
+  - source: "Buchert's equation for a comoving domain"
+    lean: CosmicBackreaction.buchert_domain
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The acceleration equation for a compact comoving domain.
+  - source: "Spectrum of the unit 3-sphere"
+    lean: CosmicBackreaction.sphere_spectrum
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The positive eigenvalues of minus the Laplacian on the unit 3-sphere are the numbers n(n+2), n
+      >= 1.
+  - source: "The conditions on a dust spacetime can be met"
+    lean: CosmicBackreaction.dustSpacetime_friedmann
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The closed Friedmann universe with dust on a time interval around t = 0: round 3-spheres of
+      radius a(t), zero shear, positive density.
