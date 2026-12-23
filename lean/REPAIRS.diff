@@ -1,0 +1,92 @@
+--- a/OAI/Analysis/Hilbert/Hilbertizable.lean
++++ b/OAI/Analysis/Hilbert/Hilbertizable.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified for Lean 4.35.0: three imports added.
+ 
+ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+ public import Mathlib.Analysis.InnerProductSpace.Basic
+@@ -10,6 +11,9 @@
+ import Mathlib.Analysis.Normed.Module.TransferInstance
+ import Mathlib.Analysis.InnerProductSpace.PiL2
+ import Mathlib.Analysis.InnerProductSpace.ProdL2
++import Mathlib.Topology.Algebra.Module.Equiv.Submodule
++import Mathlib.Topology.Algebra.Module.Equiv.Prod
++import Mathlib.Topology.Algebra.Module.Equiv.Pi
+ 
+ /-! Closed subspaces of Hilbertizable spaces admit closed complements. -/
+ 
+--- a/OAI/Yamabe/Conformal/MetricTransfer.lean
++++ b/OAI/Yamabe/Conformal/MetricTransfer.lean
+@@ -1,7 +1,9 @@
+ module
++-- Modified for Lean 4.35.0: one import added.
+ 
+ public import OAI.Yamabe.Conformal.MetricAgreement
+ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
++import Mathlib.Geometry.Manifold.VectorBundle.Hom
+ import OAI.Yamabe.Manifolds.AtlasLocalDifferential
+ import OAI.Yamabe.Manifolds.Bundle.Bundle
+ import OAI.Yamabe.Manifolds.BundleTangentRegularity
+--- a/OAI/Yamabe/Manifolds/Form/Pullback.lean
++++ b/OAI/Yamabe/Manifolds/Form/Pullback.lean
+@@ -1,8 +1,10 @@
+ module
++-- Modified for Lean 4.35.0: one import added.
+ 
+ public import OAI.Yamabe.Manifolds.Form.Linearity
+ public import OAI.Yamabe.Manifolds.BundleTangentRegularity
+ import OAI.Yamabe.Manifolds.SmoothAt.SecondDifferential
++import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
+ 
+ namespace OAI
+ 
+--- a/OAI/Yamabe/Manifolds/LaplacianEuclideanIntegral.lean
++++ b/OAI/Yamabe/Manifolds/LaplacianEuclideanIntegral.lean
+@@ -1,10 +1,12 @@
+ module
++-- Modified for Lean 4.35.0: one import added.
+ 
+ public import OAI.Yamabe.NormedInstances.Basic
+ public import Mathlib.Analysis.Calculus.Rademacher
+ public import Mathlib.LinearAlgebra.Trace
+ import Mathlib.Analysis.Calculus.Deriv.Polynomial
+ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
++import Mathlib.Analysis.Calculus.Deriv.Comp
+ 
+ namespace OAI
+ 
+--- a/OAI/Yamabe/Sobolev/FlatPullback.lean
++++ b/OAI/Yamabe/Sobolev/FlatPullback.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified for Lean 4.35.0: one type argument written out.
+ public import OAI.Yamabe.Sobolev.WeightedModes
+ public import OAI.Yamabe.Sobolev.EvalDefs
+ public import Mathlib.Analysis.Calculus.ContDiff.Basic
+@@ -139,7 +140,7 @@
+     (hF : ContDiff ℝ (j + 1) (F ∘ torusQuotient)) (hχ : ContDiff ℝ (j + 1) (χ ∘ torusQuotient))
+     (i : ι) (k : κ) :
+     ContDiff ℝ j (weight F χ i k ∘ torusQuotient) :=
+-  (hχ.of_le (by simp)).mul ((contDiff_apply ℝ ℝ k).comp (smooth_pd hF i))
++  (hχ.of_le (by simp)).mul ((contDiff_apply ℝ (fun _ : κ => ℝ) k).comp (smooth_pd hF i))
+ 
+ omit [DecidableEq κ] [Fintype ι] in
+ private lemma tsupport_weight (i : ι) (k : κ) :
+--- a/OAI/Yamabe/Sobolev/Superposition.lean
++++ b/OAI/Yamabe/Sobolev/Superposition.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified for Lean 4.35.0: two type arguments written out.
+ 
+ public import OAI.Yamabe.Manifolds.Space.Smoothness
+ public import OAI.Yamabe.Sobolev.WeightedModes
+@@ -126,7 +127,7 @@
+   have hj0 : (0 : ℝ) ≤ j := Nat.cast_nonneg j
+   have hjt : (j : ℝ) ≤ m - 1 := le_sub_iff_add_le.mpr (by exact_mod_cast hj)
+   have hj1 : ((j + 1 : ℕ) : ℝ) ≤ j + 1 := by simp
+-  let Bop := Modes.bilin (E := E) (ContinuousLinearMap.apply ℝ F) ht hj0 hjt
++  let Bop := Modes.bilin (E := E) (F := E →L[ℝ] F) (G := F) (ContinuousLinearMap.apply ℝ F) ht hj0 hjt
+   let bdy b (z : A × Modes ι E m) i := Bop (Modes.derivative hr i z.2) (w b z)
+   let L := Modes.ungraph (ι := ι) (E := F) hj1
+   refine ⟨fun b z => L (v b z, bdy b z), ?_⟩
