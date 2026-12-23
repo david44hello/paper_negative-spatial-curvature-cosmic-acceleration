@@ -1,0 +1,11 @@
+Copyright (C) Dave Goel 2026--now.
+
+This product includes software of the library openai/math
+(https://github.com/openai/math), commit 25d68c071b4859f800ddbe07a3d51f37830104d2,
+licensed under the Apache License, Version 2.0 (lean/OAI_LICENSE).
+
+- lean/OAI/: files of that library with their original names. The files that were
+  changed for Lean 4.35.0 say so in their second line, and lean/REPAIRS.diff lists
+  every change.
+- lean/CosmicBackreaction/Geometry/ChartBridge.lean, Transfer.lean, Sphere.lean:
+  contain parts of files of that library, changed as their comments say.
