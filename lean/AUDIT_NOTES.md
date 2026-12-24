@@ -1,7 +1,7 @@
 # Notes on the audit
 
 - `AUDIT.md` is written by `python3 scripts/audit.py --markdown` from Lean's own axiom reports. Every theorem of `CLAIM_MAP.tsv` depends on `propext`, `Classical.choice` and `Quot.sound` only.
-- **The cited input is a hypothesis.** An axiom report does not show it. `theorem_1_1_obata` has `Obata1962` in its statement. No other theorem of `CLAIM_MAP.tsv` has a cited input.
+- **No cited inputs.** No theorem of `CLAIM_MAP.tsv` assumes an outside theorem as a hypothesis. Obata's sphere rigidity theorem of 1962 for closed 3-manifolds is proved in `CosmicBackreaction/Geometry/ObataProof.lean`.
 - **Values that Lean fills in.** In Lean a division by zero is 0, and so are the integral of a function that is not integrable and the derivative of a function that has none. The table says for the main places why this does not change a meaning.
 
 | Value | Where | Why it is a real value |

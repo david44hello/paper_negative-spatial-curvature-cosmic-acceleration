@@ -1,0 +1,391 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+-- Taken from the library TauCeti, as used by https://github.com/google-deepmind/formal-papers at bad099820035, module TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Basic. Shortened: declarations that are not needed here are left out.
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import CosmicBackreaction.External.TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import CosmicBackreaction.External.TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import CosmicBackreaction.External.TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative
+import CosmicBackreaction.External.TauCeti.Geometry.Manifold.VectorBundle.Tensoriality
+import CosmicBackreaction.External.TauCeti.Geometry.Manifold.VectorField.LieBracket
+import CosmicBackreaction.External.TauCeti.Geometry.Manifold.VectorField.Regularity
+
+/-!
+# Curvature of a covariant derivative
+
+For a covariant derivative `∇` on a vector bundle, this file defines its curvature operator
+
+`R(X, Y) σ = ∇ X (∇ Y σ) - ∇ Y (∇ X σ) - ∇ [X, Y] σ`.
+
+We use the sign convention of Lee.  The arguments to Mathlib's `CovariantDerivative` are ordered
+as `cov σ x (X x) = ∇ X σ`, so the order in the defining formula is worth making explicit.
+The operator is alternating in its vector-field arguments.  For a smooth connection it takes
+smooth fields and sections to a smooth section and is linear over smooth scalar functions in all
+three arguments; this is the tensoriality statement behind the pointwise `(1,3)`-curvature tensor
+of a connection on the tangent bundle.
+
+## Main definitions and results
+
+* `CovariantDerivative.curvatureOperator`: the curvature operator of a connection.
+* `CovariantDerivative.curvatureOperator_antisymm`: curvature is antisymmetric in its two
+  vector-field arguments.
+* `CovariantDerivative.contMDiff_curvatureOperator`: a smooth connection has smooth
+  curvature on smooth fields and sections.
+* `CovariantDerivative.covariantDerivative_curvatureOperator`: for a smooth connection, the
+  covariant derivative of `R(X, Y) σ` is `∇ (∇_X (∇_Y σ)) - ∇ (∇_Y (∇_X σ)) - ∇ (∇_[X, Y] σ)`.
+* `CovariantDerivative.curvatureOperator_smul_first`,
+  `CovariantDerivative.curvatureOperator_smul_second`, and
+  `CovariantDerivative.curvatureOperator_smul_section`: curvature is linear over smooth
+  functions in each argument.
+* `CovariantDerivative.curvatureOperator_congr`: on finite-rank smooth bundles over
+  finite-dimensional Hausdorff manifolds, curvature at a point depends only on the values of
+  its three inputs there.
+* `CovariantDerivative.curvatureOperator_congr_of_eventuallyEq`: curvature agrees at a point
+  when its smooth inputs agree in a neighborhood of that point;
+  `CovariantDerivative.curvatureOperator_congr_of_eventuallyEq_of_mdifferentiableAt` only asks
+  for differentiability near the point.
+* `CovariantDerivative.curvatureOperator_congr_covariantDerivative`: two connections which agree
+  on differentiable sections have the same curvature on differentiable inputs.
+
+## References
+
+* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, 2018,
+  Chapter 7, pp. 196--198.
+-/
+
+public section
+
+open Bundle FiberBundle Module NormedSpace VectorField
+open scoped ContDiff Manifold Topology
+
+noncomputable section
+
+namespace CovariantDerivative
+
+section Basic
+
+variable
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
+  [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
+  [∀ x, TopologicalSpace (V x)] [∀ x, IsTopologicalAddGroup (V x)]
+  [∀ x, ContinuousSMul 𝕜 (V x)]
+  [FiberBundle F V]
+
+variable (cov : _root_.CovariantDerivative I F V)
+
+/-- The curvature operator of a covariant derivative, with Lee's sign convention:
+
+`R(X, Y) σ = ∇ X (∇ Y σ) - ∇ Y (∇ X σ) - ∇ [X, Y] σ`.
+
+The output is left as an unbundled section so that the definition is available without any
+regularity assumption on the connection.  Smoothness is supplied by
+`contMDiff_curvatureOperator` when the connection and input sections are smooth. -/
+def curvatureOperator
+    (X Y : Π x : M, TangentSpace I x) (σ : Π x : M, V x) (x : M) : V x :=
+  cov (fun y ↦ cov σ y (Y y)) x (X x) -
+    cov (fun y ↦ cov σ y (X y)) x (Y x) -
+      cov σ x (mlieBracket I X Y x)
+
+/-- The defining formula for the curvature operator evaluated at a point. -/
+theorem curvatureOperator_apply (X Y : Π x : M, TangentSpace I x) (σ : Π x : M, V x) (x : M) :
+    curvatureOperator cov X Y σ x =
+      cov (fun y ↦ cov σ y (Y y)) x (X x) -
+        cov (fun y ↦ cov σ y (X y)) x (Y x) -
+          cov σ x (mlieBracket I X Y x) := (rfl)
+
+/-- Curvature is antisymmetric in its two vector-field arguments. -/
+theorem curvatureOperator_antisymm (X Y : Π x : M, TangentSpace I x) (σ : Π x : M, V x) :
+    curvatureOperator cov X Y σ = -curvatureOperator cov Y X σ := by
+  funext x
+  simp only [Pi.neg_apply]
+  rw [curvatureOperator_apply, curvatureOperator_apply,
+    mlieBracket_swap_apply (V := X) (W := Y)]
+  simp only [map_neg]
+  abel
+
+variable [VectorBundle 𝕜 F V]
+
+end Basic
+
+section Smooth
+
+variable
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
+  [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
+  [∀ x, TopologicalSpace (V x)] [∀ x, IsTopologicalAddGroup (V x)]
+  [∀ x, ContinuousSMul ℝ (V x)]
+  [FiberBundle F V]
+
+variable (cov : _root_.CovariantDerivative I F V)
+
+variable [CompleteSpace E] [IsManifold I ∞ M] [VectorBundle ℝ F V]
+  [_root_.CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
+
+variable {cov}
+  {X X' Y Y' : Π x : M, TangentSpace I x} {σ τ : Π x : M, V x} {f : M → ℝ}
+
+/-- Curvature is additive in its first vector-field argument. -/
+@[simp]
+theorem curvatureOperator_add_first
+    (hX : CMDiff ∞ (T% X)) (hX' : CMDiff ∞ (T% X'))
+    (hσ : CMDiff ∞ (T% σ)) :
+    curvatureOperator cov (X + X') Y σ =
+      curvatureOperator cov X Y σ + curvatureOperator cov X' Y σ := by
+  funext x
+  simp only [Pi.add_apply]
+  have hXσ := cov.contMDiff_apply hX hσ
+  have hX'σ := cov.contMDiff_apply hX' hσ
+  have hXd : MDiff (T% X) := hX.mdifferentiable (by simp)
+  have hX'd : MDiff (T% X') := hX'.mdifferentiable (by simp)
+  have hXσd : MDiff (T% (fun y ↦ cov σ y (X y))) := hXσ.mdifferentiable (by simp)
+  have hX'σd : MDiff (T% (fun y ↦ cov σ y (X' y))) := hX'σ.mdifferentiable (by simp)
+  have einner : (fun y ↦ cov σ y ((X + X') y)) =
+      (fun y ↦ cov σ y (X y)) + fun y ↦ cov σ y (X' y) := by
+    funext y
+    exact map_add (cov σ y) (X y) (X' y)
+  rw [curvatureOperator_apply, curvatureOperator_apply, curvatureOperator_apply, einner,
+    cov.isCovariantDerivativeOnUniv.add (hXσd x) (hX'σd x),
+    mlieBracket_add_left (hXd x) (hX'd x)]
+  simp only [Pi.add_apply, map_add, add_apply]
+  abel
+
+/-- Curvature is additive in its second vector-field argument. -/
+@[simp]
+theorem curvatureOperator_add_second
+    (hY : CMDiff ∞ (T% Y)) (hY' : CMDiff ∞ (T% Y'))
+    (hσ : CMDiff ∞ (T% σ)) :
+    curvatureOperator cov X (Y + Y') σ =
+      curvatureOperator cov X Y σ + curvatureOperator cov X Y' σ := by
+  rw [curvatureOperator_antisymm cov X (Y + Y') σ,
+    curvatureOperator_add_first hY hY' hσ,
+    curvatureOperator_antisymm cov Y X σ, curvatureOperator_antisymm cov Y' X σ]
+  module
+
+omit [CompleteSpace E] in
+/-- Curvature is additive in its section argument. -/
+@[simp]
+theorem curvatureOperator_add_section
+    (hX : CMDiff ∞ (T% X)) (hY : CMDiff ∞ (T% Y))
+    (hσ : CMDiff ∞ (T% σ)) (hτ : CMDiff ∞ (T% τ)) :
+    curvatureOperator cov X Y (σ + τ) =
+      curvatureOperator cov X Y σ + curvatureOperator cov X Y τ := by
+  funext x
+  have hYσ := cov.contMDiff_apply hY hσ
+  have hYτ := cov.contMDiff_apply hY hτ
+  have hXσ := cov.contMDiff_apply hX hσ
+  have hXτ := cov.contMDiff_apply hX hτ
+  have hσd : MDiff (T% σ) := hσ.mdifferentiable (by simp)
+  have hτd : MDiff (T% τ) := hτ.mdifferentiable (by simp)
+  have hYσd : MDiff (T% (fun y ↦ cov σ y (Y y))) := hYσ.mdifferentiable (by simp)
+  have hYτd : MDiff (T% (fun y ↦ cov τ y (Y y))) := hYτ.mdifferentiable (by simp)
+  have hXσd : MDiff (T% (fun y ↦ cov σ y (X y))) := hXσ.mdifferentiable (by simp)
+  have hXτd : MDiff (T% (fun y ↦ cov τ y (X y))) := hXτ.mdifferentiable (by simp)
+  have hinnerY : (fun y ↦ cov (σ + τ) y (Y y)) =
+      (fun y ↦ cov σ y (Y y)) + fun y ↦ cov τ y (Y y) := by
+    funext y
+    rw [cov.isCovariantDerivativeOnUniv.add (hσd y) (hτd y)]
+    rfl
+  have hinnerX : (fun y ↦ cov (σ + τ) y (X y)) =
+      (fun y ↦ cov σ y (X y)) + fun y ↦ cov τ y (X y) := by
+    funext y
+    rw [cov.isCovariantDerivativeOnUniv.add (hσd y) (hτd y)]
+    rfl
+  simp only [Pi.add_apply]
+  rw [curvatureOperator_apply, curvatureOperator_apply, curvatureOperator_apply, hinnerY,
+    hinnerX, cov.isCovariantDerivativeOnUniv.add (hYσd x) (hYτd x),
+    cov.isCovariantDerivativeOnUniv.add (hXσd x) (hXτd x),
+    cov.isCovariantDerivativeOnUniv.add (hσd x) (hτd x)]
+  simp only [add_apply]
+  abel
+
+/-- Curvature is linear over smooth functions in its first vector-field argument. -/
+@[simp]
+theorem curvatureOperator_smul_first
+    (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hX : CMDiff ∞ (T% X))
+    (hσ : CMDiff ∞ (T% σ)) :
+    curvatureOperator cov (f • X) Y σ = f • curvatureOperator cov X Y σ := by
+  funext x
+  -- The pointwise `Pi` action on the right hides the applied curvature operator from `rw`.
+  change curvatureOperator cov (f • X) Y σ x = f x • curvatureOperator cov X Y σ x
+  have hXσ := cov.contMDiff_apply hX hσ
+  have hXσd : MDiff (T% (fun y ↦ cov σ y (X y))) := hXσ.mdifferentiable (by simp)
+  have hfd : MDiff f := hf.mdifferentiable (by simp)
+  have hXd : MDiff (T% X) := hX.mdifferentiable (by simp)
+  have eX : (f • X) x = f x • X x := rfl
+  have einner : (fun y ↦ cov σ y ((f • X) y)) = f • fun y ↦ cov σ y (X y) := by
+    funext y
+    exact map_smul (cov σ y) (f y) (X y)
+  rw [curvatureOperator_apply, curvatureOperator_apply, einner,
+    cov.isCovariantDerivativeOnUniv.leibniz (hXσd x) (hfd x),
+    mlieBracket_smul_left (hfd x) (hXd x)]
+  simp only [eX, map_smul, map_add, add_apply, ContinuousLinearMap.smulRight_apply]
+  -- Fold the expanded vector expressions into local names: rewriting cannot target these
+  -- abbreviations, while `change` recognizes their definitional equality before `abel`.
+  let A := f x • cov (fun y ↦ cov σ y (Y y)) x (X x)
+  let B := f x • cov (fun y ↦ cov σ y (X y)) x (Y x)
+  let C := d% f x (Y x) • cov σ x (X x)
+  let D := f x • cov σ x (mlieBracket I X Y x)
+  rw [smul_sub, smul_sub, neg_smul]
+  change A - (B + C) - (-C + D) = A - B - D
+  abel
+
+/-- Curvature is linear over smooth functions in its second vector-field argument. -/
+@[simp]
+theorem curvatureOperator_smul_second
+    (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hY : CMDiff ∞ (T% Y))
+    (hσ : CMDiff ∞ (T% σ)) :
+    curvatureOperator cov X (f • Y) σ = f • curvatureOperator cov X Y σ := by
+  rw [curvatureOperator_antisymm cov X (f • Y) σ,
+    curvatureOperator_smul_first hf hY hσ, curvatureOperator_antisymm cov Y X σ]
+  simp
+
+/-- Curvature is linear over smooth functions in its section argument. -/
+@[simp]
+theorem curvatureOperator_smul_section
+    (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hX : CMDiff ∞ (T% X))
+    (hY : CMDiff ∞ (T% Y)) (hσ : CMDiff ∞ (T% σ)) :
+    curvatureOperator cov X Y (f • σ) = f • curvatureOperator cov X Y σ := by
+  funext x
+  -- The pointwise `Pi` action on the right hides the applied curvature operator from `rw`.
+  change curvatureOperator cov X Y (f • σ) x = f x • curvatureOperator cov X Y σ x
+  have hfd : MDiff f := hf.mdifferentiable (by simp)
+  have hXd : MDiff (T% X) := hX.mdifferentiable (by simp)
+  have hYd : MDiff (T% Y) := hY.mdifferentiable (by simp)
+  have hσd : MDiff (T% σ) := hσ.mdifferentiable (by simp)
+  let _ : IsManifold I (minSmoothness ℝ 2) M :=
+    IsManifold.of_le (m := minSmoothness ℝ 2) (n := ∞) (by simp)
+  -- The commutator identity below cancels the second-derivative terms.
+  have hcomm := mvfderiv_mlieBracket (f := f) (V := X) (W := Y) (x := x)
+    (hf.contMDiffAt) (by simp) (hXd x) (hYd x)
+  rw [curvatureOperator_apply, curvatureOperator_apply,
+    covariantDerivative_covariantDerivative_smul_section (k := ∞) (by simp) cov (X := X)
+      (by simpa using hf) hY (by simpa using hσ) x,
+    covariantDerivative_covariantDerivative_smul_section (k := ∞) (by simp) cov (X := Y)
+      (by simpa using hf) hX (by simpa using hσ) x,
+    cov.isCovariantDerivativeOnUniv.leibniz (hσd x) (hfd x)]
+  simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply]
+  rw [hcomm]
+  simp only [sub_smul, smul_sub]
+  -- Fold the expanded vector expressions into local names: rewriting cannot target these
+  -- abbreviations, while `change` recognizes their definitional equality before `abel`.
+  let A := f x • cov (fun y ↦ cov σ y (Y y)) x (X x)
+  let B := f x • cov (fun y ↦ cov σ y (X y)) x (Y x)
+  let D := f x • cov σ x (mlieBracket I X Y x)
+  let P := d% f x (X x) • cov σ x (Y x)
+  let Q := d% f x (Y x) • cov σ x (X x)
+  let S := d% (fun y ↦ d% f y (Y y)) x (X x) • σ x
+  let T := d% (fun y ↦ d% f y (X y)) x (Y x) • σ x
+  change A + P + (Q + S) - (B + Q + (P + T)) - (D + (S - T)) = A - B - D
+  abel
+
+omit [CompleteSpace E] [IsManifold I ∞ M] [VectorBundle ℝ F V]
+  [_root_.CovariantDerivative.ContMDiffCovariantDerivative cov ∞] in
+/-- Curvature at a point is unchanged when its inputs agree in a neighborhood of that point,
+provided the second section is differentiable near the point and the covariant derivatives of it
+entering the curvature are differentiable at the point. Nothing is asked of the first inputs, and
+no global smoothness is required, so this applies to local frames. -/
+theorem curvatureOperator_congr_of_eventuallyEq_of_mdifferentiableAt
+    {X X' Y Y' : Π x : M, TangentSpace I x} {σ σ' : Π x : M, V x} {x : M}
+    (hσ' : ∀ᶠ y in 𝓝 x, MDiffAt (T% σ') y)
+    (hY'σ' : MDiffAt (T% (fun y ↦ cov σ' y (Y' y))) x)
+    (hX'σ' : MDiffAt (T% (fun y ↦ cov σ' y (X' y))) x)
+    (hXX' : X =ᶠ[𝓝 x] X') (hYY' : Y =ᶠ[𝓝 x] Y')
+    (hσσ' : Filter.Eventually (fun y ↦ σ y = σ' y) (𝓝 x)) :
+    curvatureOperator cov X Y σ x = curvatureOperator cov X' Y' σ' x := by
+  -- Differentiability transfers from `σ'` to `σ`, which agrees with it near every point near `x`.
+  have hσ : ∀ᶠ y in 𝓝 x, MDiffAt (T% σ) y := by
+    filter_upwards [eventually_eventually_nhds.2 hσσ', hσ'] with y hσy hd
+    exact hd.congr_of_eventuallyEq (hσy.mono fun z hz ↦ by simp [hz])
+  have hinnerY : Filter.Eventually
+      (fun y ↦ cov σ y (Y y) = cov σ' y (Y' y)) (𝓝 x) := by
+    filter_upwards [eventually_eventually_nhds.2 hσσ', hYY'.eventuallyEq_nhds, hσ, hσ']
+      with y hσy hYy hσd hσ'd
+    rw [cov.isCovariantDerivativeOn.congr_of_eventuallyEq hσd hσ'd Filter.univ_mem hσy,
+      hYy.eq_of_nhds]
+  have hinnerX : Filter.Eventually
+      (fun y ↦ cov σ y (X y) = cov σ' y (X' y)) (𝓝 x) := by
+    filter_upwards [eventually_eventually_nhds.2 hσσ', hXX'.eventuallyEq_nhds, hσ, hσ']
+      with y hσy hXy hσd hσ'd
+    rw [cov.isCovariantDerivativeOn.congr_of_eventuallyEq hσd hσ'd Filter.univ_mem hσy,
+      hXy.eq_of_nhds]
+  have hYσ : MDiffAt (T% (fun y ↦ cov σ y (Y y))) x :=
+    hY'σ'.congr_of_eventuallyEq (hinnerY.mono fun z hz ↦ by simp [hz])
+  have hXσ : MDiffAt (T% (fun y ↦ cov σ y (X y))) x :=
+    hX'σ'.congr_of_eventuallyEq (hinnerX.mono fun z hz ↦ by simp [hz])
+  have hfirst : cov (fun y ↦ cov σ y (Y y)) x (X x) =
+      cov (fun y ↦ cov σ' y (Y' y)) x (X' x) := by
+    rw [cov.isCovariantDerivativeOn.congr_of_eventuallyEq hYσ hY'σ' Filter.univ_mem hinnerY,
+      hXX'.self_of_nhds]
+  have hsecond : cov (fun y ↦ cov σ y (X y)) x (Y x) =
+      cov (fun y ↦ cov σ' y (X' y)) x (Y' x) := by
+    rw [cov.isCovariantDerivativeOn.congr_of_eventuallyEq hXσ hX'σ' Filter.univ_mem hinnerX,
+      hYY'.self_of_nhds]
+  have hthird : cov σ x (mlieBracket I X Y x) = cov σ' x (mlieBracket I X' Y' x) := by
+    rw [cov.isCovariantDerivativeOn.congr_of_eventuallyEq hσ.self_of_nhds hσ'.self_of_nhds
+      Filter.univ_mem hσσ', hXX'.mlieBracket_vectorField_eq hYY']
+  rw [curvatureOperator_apply, curvatureOperator_apply, hfirst, hsecond, hthird]
+
+omit [CompleteSpace E] in
+/-- Curvature at a point is unchanged when its inputs agree in a neighborhood of that point with
+smooth inputs. -/
+theorem curvatureOperator_congr_of_eventuallyEq
+    {X X' Y Y' : Π x : M, TangentSpace I x} {σ σ' : Π x : M, V x} {x : M}
+    (hX' : CMDiff ∞ (T% X')) (hY' : CMDiff ∞ (T% Y')) (hσ' : CMDiff ∞ (T% σ'))
+    (hXX' : X =ᶠ[nhds x] X') (hYY' : Y =ᶠ[nhds x] Y')
+    (hσσ' : Filter.Eventually (fun y ↦ σ y = σ' y) (nhds x)) :
+    curvatureOperator cov X Y σ x = curvatureOperator cov X' Y' σ' x :=
+  curvatureOperator_congr_of_eventuallyEq_of_mdifferentiableAt
+    (Filter.Eventually.of_forall (hσ'.mdifferentiable (by simp)))
+    ((cov.contMDiff_apply hY' hσ').mdifferentiable (by simp) x)
+    ((cov.contMDiff_apply hX' hσ').mdifferentiable (by simp) x) hXX' hYY' hσσ'
+
+omit [CompleteSpace E] in
+/-- On a finite-dimensional Hausdorff manifold and a finite-rank smooth vector bundle, the value
+of curvature on smooth inputs depends only on their values at the given point. -/
+theorem curvatureOperator_congr
+    [FiniteDimensional ℝ E] [T2Space M] [FiniteDimensional ℝ F]
+    [ContMDiffVectorBundle ∞ F V I]
+    {X X' Y Y' : Π x : M, TangentSpace I x} {σ σ' : Π x : M, V x} {x : M}
+    (hX : CMDiff ∞ (T% X)) (hX' : CMDiff ∞ (T% X'))
+    (hY : CMDiff ∞ (T% Y)) (hY' : CMDiff ∞ (T% Y'))
+    (hσ : CMDiff ∞ (T% σ)) (hσ' : CMDiff ∞ (T% σ'))
+    (hXX' : X x = X' x) (hYY' : Y x = Y' x) (hσσ' : σ x = σ' x) :
+    curvatureOperator cov X Y σ x = curvatureOperator cov X' Y' σ' x := by
+  calc
+    curvatureOperator cov X Y σ x = curvatureOperator cov X' Y σ x :=
+      TauCeti.Manifold.eq_of_contMDiff_tensorial (G := E) (W := TangentSpace I)
+        (fun Z ↦ curvatureOperator cov Z Y σ x) x
+        (fun hZ hZ' ↦ congrFun (curvatureOperator_add_first hZ hZ' hσ) x)
+        (fun hf hZ ↦ congrFun (curvatureOperator_smul_first hf hZ hσ) x)
+        hX hX' hXX'
+    _ = curvatureOperator cov X' Y' σ x :=
+      TauCeti.Manifold.eq_of_contMDiff_tensorial (G := E) (W := TangentSpace I)
+        (fun Z ↦ curvatureOperator cov X' Z σ x) x
+        (fun hZ hZ' ↦ congrFun (curvatureOperator_add_second hZ hZ' hσ) x)
+        (fun hf hZ ↦ congrFun (curvatureOperator_smul_second hf hZ hσ) x)
+        hY hY' hYY'
+    _ = curvatureOperator cov X' Y' σ' x :=
+      TauCeti.Manifold.eq_of_contMDiff_tensorial (G := F) (W := V)
+        (fun τ ↦ curvatureOperator cov X' Y' τ x) x
+        (fun hτ hτ' ↦ congrFun (curvatureOperator_add_section hX' hY' hτ hτ') x)
+        (fun hf hτ ↦ congrFun (curvatureOperator_smul_section hf hX' hY' hτ) x)
+        hσ hσ' hσσ'
+
+end Smooth
+
+end CovariantDerivative

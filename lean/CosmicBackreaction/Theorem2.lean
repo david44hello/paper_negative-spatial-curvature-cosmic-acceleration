@@ -107,7 +107,8 @@ end Dust
 
 /-- **Theorem 2.** On a closed slice of irrotational dust with `Rᵢⱼ ≥ 0` and `⟨ρ⟩ ≥ 0` there is no positive
 backreaction, and the scale factor `a = V^(1/3)` of the volume `V` has `ä ≤ 0`. If `H ≠ 0`, then
-`q ≥ Ω_m/2 + ⟨|σT|²⟩/(3H²) ≥ Ω_m/2`, and `q > 0` if `⟨ρ⟩ > 0`. -/
+`q ≥ Ω_m/2 + ⟨|σT|²⟩/(3H²) ≥ Ω_m/2`, and `q > 0` if `⟨ρ⟩ > 0`. `σL` and `σT` are the parts of a York
+decomposition of the shear `σ`. -/
 theorem theorem_2 (D : DustSpacetime X) {t : ℝ} (ht : t ∈ D.I)
     (hR : (D.γ t).RicciGE 0) (hρ : 0 ≤ D.meanDensity t) {σL σT : SymTensor X}
     (hY : (D.γ t).IsYork (D.σ t) σL σT) :
@@ -164,7 +165,7 @@ theorem theorem_5_1_threshold {K V M : ℝ} (hK : K < 2 / 3) (hM : M < 2 / 3 * V
 /-- **Theorem 5 (1).** In a closed irrotational dust spacetime with `⟨ρ⟩ > 0`, acceleration `ä > 0` requires
 `Var(θ) > 0`, `K < 0`, `⅔ Var(θ) > M` and `(-K/d) Var(θ) > M`, where `M = 4πG⟨ρ⟩ + ⟨|σT|²⟩`, and also
 `-K > M / (Var(θ) - (3/2) M)`. The last two conditions are equivalent for all numbers `K < 2/3` and `M < ⅔ V`, see
-`theorem_5_1_threshold`. -/
+`theorem_5_1_threshold`. `σL` and `σT` are the parts of a York decomposition of the shear `σ`. -/
 theorem theorem_5_1 (D : DustSpacetime X) {t : ℝ} (ht : t ∈ D.I)
     (hρ : 0 < D.meanDensity t) (hacc : 0 < deriv (deriv D.scale) t) {φ : X → ℝ}
     (hφ : (D.γ t).IsPotential (D.θ t) φ) {σL σT : SymTensor X} (hY : (D.γ t).IsYork (D.σ t) σL σT) :
@@ -274,9 +275,9 @@ theorem theorem_3_1_sphere (g : Metric3 Sphere3)
     rw [h7]
     exact mul_neg_of_neg_of_pos (div_neg_of_neg_of_pos (by norm_num) h8) hθ.2.1
 
-/-- **Theorem 3 (2), the spectral-gap ceiling.** Let `Var(θ) > 0`, let `σ` be a trace-free solution of the momentum
+/-- **Theorem 3 (2), the spectral-gap ceiling.** Let `θ` be smooth, `Var(θ) > 0`, let `σ` be a trace-free solution of the momentum
 constraint, and `Rᵢⱼ ≥ -κ γᵢⱼ` with `κ ≥ 0`. Then `Q ≤ κ/(λ₁ + (3/2)κ) Var(θ) - ⟨|σT|²⟩`. The condition `λ₁ > 0` of the
-paper is not needed. -/
+paper is not needed. `σL` and `σT` are the parts of a York decomposition of `σ`. -/
 theorem theorem_3_2 (g : Metric3 X) {κ : ℝ} (hκ : 0 ≤ κ) (hR : g.RicciGE (-κ))
     {θ : X → ℝ} (hθ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ θ) (hvar : 0 < g.variance θ) {σ σL σT : SymTensor X}
     (htr : g.TraceFree σ) (hmom : g.MomentumConstraint θ σ) (hY : g.IsYork σ σL σT) :

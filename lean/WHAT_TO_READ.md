@@ -35,7 +35,7 @@ They are in `CosmicBackreaction/Defs.lean`, in this order. Lean gives a value al
 
 - **From Mathlib to the library in `OAI/`.** `transfer` (`Geometry/Setup.lean`) gives every Mathlib metric a partner in that library. The bridge files show that both have the same curvature, Hessian, divergence and volume. The proofs then work with the partner.
 - **Existence.** The potential `φ` and the York decomposition come from the Fredholm theory of the library, for the operators `d` and `L` (the conformal Killing operator). Both have an injective symbol.
-- **Theorem 1.** The integrated Bochner identity gives `⟨|S|²⟩ = (8/3) d Var(θ)`, so `d ≥ 0`. The momentum constraint and integration by parts give `⟨σL, S⟩ = (4/3) Var(θ)` and `⟨σL, σT⟩ = 0`. To complete the square with `S/(2d)` is the exact identity for `Q`.
+- **Theorem 1.** In every theorem on a closed manifold with `θ` and `φ` the function `φ` is a smooth expansion potential of `θ`, `Δφ = θ - ⟨θ⟩`, and `S`, `K`, `d`, `B` are formed with it. Theorem 6 is about a compact domain, there `φ` solves the Neumann problem. The integrated Bochner identity gives `⟨|S|²⟩ = (8/3) d Var(θ)`, so `d ≥ 0`. For the eigenfunction case at equality, `Geometry/ObataProof.lean` proves Obata's sphere rigidity theorem for closed 3-manifolds from the Riemannian geometry modules in `External/`. The momentum constraint and integration by parts give `⟨σL, S⟩ = (4/3) Var(θ)` and `⟨σL, σT⟩ = 0`. To complete the square with `S/(2d)` is the exact identity for `Q`.
 - **Theorems 2, 3 and 5 (1)** put bounds or exact values of `K` into this identity. The averaged equations turn bounds of `Q` into bounds of `ä`. **Theorem 7** repeats the argument with the momentum density in the constraint.
 - **Theorem 4 and Corollary 1.** The integral of a derivative over a period cell is zero, which gives `∫ R √γ = 8 ∫ |∇ψ|²`. With the averaged Hamiltonian constraint, `16πG⟨ρ⟩ = ⟨R⟩ + ⅔⟨θ⟩² + Q`, this is the upper bound 4. For the lower bound a family of data with a parameter `n ≥ 6` has a quotient of at least `4 - 24/n`. The expansion of these data varies only where `ψ = 1`.
 - **Theorem 5 (2).** All fields depend on `z` only. The averages follow from periodic primitives, the signs from polynomial inequalities in `cos z`.
@@ -45,11 +45,7 @@ They are in `CosmicBackreaction/Defs.lean`, in this order. Lean gives a value al
 
 - **The conditions are written out.** Every theorem names all of its hypotheses: `σ` is trace-free, `Var(θ) > 0` where `K` is used, `d > 0` in `theorem_1_2_shear`, and `K < 2/3` in Theorem 7.
 - **Theorem 5 (1)** also concludes `Var(θ) > 0`.
-- **Theorem 5 (2)** is about initial data. The number `q` is the one that the averaged equations give for them, `q = ½ Ω_m + 2 Ω_Q`. For dust spacetimes `deceleration_eq` proves this formula for `q = -ä a/ȧ²`. The rounded minimum 33.74 of `16πGρ` stands as two bounds, 33.735 and 33.745, and the rounded 97.98 % as the exact fraction.
+- **Theorem 5 (2)** is about initial data. That a dust spacetime develops from these data is not proved in Lean. The number `q` is the one that the averaged equations give for them, `q = ½ Ω_m + 2 Ω_Q`. For dust spacetimes with `H ≠ 0`, `deceleration_eq` proves this formula for `q = -ä a/ȧ²`. The rounded minimum 33.74 of `16πGρ` stands as two bounds, 33.735 and 33.745, and the rounded 97.98 % as the exact fraction.
 - **Theorem 6** does not ask that the domain is connected. The solution `φ` of the Neumann problem is given, as in the paper.
 - **Theorem 6, balls in flat space.** `theorem_6_flat` is about any flat domain and has `∇^∂ φ = 0` as a hypothesis. `theorem_6_ball` proves this for radial `θ` on a ball of ℝ³. It and `theorem_6_radial` use the usual derivatives and integrals of ℝ³.
 - **Theorem 3 (2):** `λ₁` is the infimum of the Rayleigh quotient. The paper's condition `λ₁ > 0` is not needed.
-
-## The cited theorem
-
-`Obata1962`: M. Obata, *Certain conditions for a Riemannian manifold to be isometric with a sphere*, J. Math. Soc. Japan 14 (1962), Theorem A, for closed 3-manifolds.

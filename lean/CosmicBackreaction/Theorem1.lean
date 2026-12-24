@@ -3,6 +3,7 @@ module
 
 public import CosmicBackreaction.Geometry.Setup
 public import CosmicBackreaction.Geometry.Sphere
+import CosmicBackreaction.Geometry.ObataProof
 
 @[expose] public section
 
@@ -69,9 +70,9 @@ theorem theorem_1_1 {θ φ : X → ℝ} (hθ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ)
   intro _ _ _ _ _ _ G hG
   exact theorem_1_1_aux hG (Smooth.of_contMDiff hθ) hvar hφ
 
-/-- **Theorem 1 (1), the eigenfunction case.** Assume Obata's theorem. If `Var(θ) > 0`, `K = 2/3` and `-Δφ = λφ`, then
+/-- **Theorem 1 (1), the eigenfunction case.** If `Var(θ) > 0`, `K = 2/3` and `-Δφ = λφ`, then
 `(Σ, g)` is a round 3-sphere, and `λ = 3/r²` is its eigenvalue with `ℓ = 1`. -/
-theorem theorem_1_1_obata (obata : Obata1962) {θ φ : X → ℝ} (hθ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ θ)
+theorem theorem_1_1_obata {θ φ : X → ℝ} (hθ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ θ)
     (hvar : 0 < g.variance θ) (hφ : g.IsPotential θ φ) (heq : g.alignment θ φ = 2 / 3) {l : ℝ}
     (heig : ∀ x, -g.laplacian φ x = l * φ x) :
     ∃ r : ℝ, g.IsRoundSphere r ∧ l = 3 / r ^ 2 := by
@@ -83,7 +84,7 @@ theorem theorem_1_1_obata (obata : Obata1962) {θ φ : X → ℝ} (hθ : ContMDi
   have hc : (√(l / 3)) ^ 2 = l / 3 := Real.sq_sqrt (by positivity)
   have hc0 : 0 < √(l / 3) := Real.sqrt_pos.mpr (by positivity)
   have hH := ((theorem_1_1 g hθ hvar hφ).2.2.2.mp heq).2
-  refine ⟨1 / √(l / 3), obata X g φ _ hc0 hφ.1 ?_ fun x ↦ ?_, ?_⟩
+  refine ⟨1 / √(l / 3), obata1962 X g φ _ hc0 hφ.1 ?_ fun x ↦ ?_, ?_⟩
   · obtain ⟨x, y, hxy⟩ := (variance_pos_iff g hθ).mp hvar
     refine ⟨x, y, fun h ↦ hxy ?_⟩
     have hx := hφ.2 x

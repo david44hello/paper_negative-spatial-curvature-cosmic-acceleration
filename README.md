@@ -12,7 +12,13 @@ Whether nonlinear cosmic structure formation can drive macroscopic spatial-volum
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_negative-spatial-curvature-cosmic-acceleration/tree/v2/lean (checked with lake comparator using nanoda 0.4.32; registered on Palomar at https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000109&version=1). 40 of 41 checked statements are proved unconditionally (Theorems 1 to 7 and Corollary 1, except one sentence of Theorem 1 (1)), and 1 (the sentence of Theorem 1 (1) that identifies the round spheres) is proved from Obata's theorem [Obata 1962] passed as a theorem input (not formalized in Lean, and not a custom Lean axiom). For Theorem 5 (2), Lean proves the statements about the initial data and the value of q that the averaged equations give, not the existence of a dust spacetime that develops from these data. Proposition 1, the remarks after Theorems 4, 6 and 7, and the numerical simulations are not formalized in Lean.
+Lean 4 source: https://github.com/david44hello/paper_negative-spatial-curvature-cosmic-acceleration/tree/main/lean (the main theorems are checked with lake comparator using nanoda 0.4.32). Theorems 1 to 7 and Corollary 1 are proved in Lean, with no step of this paper and no result of the literature assumed. The checked list has 41 theorems. Obata's sphere rigidity theorem of 1962, which the paper cites for Theorem 1 (1), is proved, too, for closed 3-manifolds. For Theorem 5 (2), Lean proves the statements about the initial data and the value of q that the averaged equations give, not the existence of a dust spacetime that develops from these data. Not formalized: Proposition 1, the remarks after Theorems 4, 6 and 7, and the numerical simulations.
+
+Theorem numbers as in version 2 of the paper.
+
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000109&version=2
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_negative-spatial-curvature-cosmic-acceleration/
 
 ## Contents
 
@@ -27,7 +33,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, Apache License, Version 2.0.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

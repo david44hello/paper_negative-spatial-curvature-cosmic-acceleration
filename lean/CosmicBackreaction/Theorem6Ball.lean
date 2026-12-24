@@ -430,7 +430,7 @@ lemma rot_potential {R : ℝ} {φ : Coord3 → ℝ} (hφ : ContDiff ℝ ∞ φ)
 
 end Ball
 
-/-- **Theorem 6, spherically symmetric balls.** On the ball of radius `R` in flat space let `θ` be radial and let `φ` be
+/-- **Theorem 6, spherically symmetric balls.** On the ball of radius `R > 0` in flat space let `θ` be radial and let `φ` be
 any solution of the Neumann problem `Δφ = θ - ⟨θ⟩`, `∂_ν φ = 0`. Then the whole gradient of `φ` vanishes on the sphere
 `|y| = R`, so `∇^∂ φ = 0` there. -/
 theorem theorem_6_ball {R : ℝ} (hR : 0 < R) {θ φ : Coord3 → ℝ} (hθ : ContDiff ℝ ∞ θ) (hφ : ContDiff ℝ ∞ φ)

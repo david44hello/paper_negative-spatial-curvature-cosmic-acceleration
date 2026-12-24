@@ -9,3 +9,17 @@ licensed under the Apache License, Version 2.0 (lean/OAI_LICENSE).
   every change.
 - lean/CosmicBackreaction/Geometry/ChartBridge.lean, Transfer.lean, Sphere.lean:
   contain parts of files of that library, changed as their comments say.
+
+This product also includes software of the libraries google-deepmind/formal-papers
+(https://github.com/google-deepmind/formal-papers), commit
+bad099820035dac0f20e8ee86ef297a3174c1c3e, and TauCetiProject/TauCeti
+(https://github.com/TauCetiProject/TauCeti), commit
+8da081f38942c3b2b4930ac863f772106d6ef9d8, both licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+- lean/CosmicBackreaction/External/PaperLib/ and
+  lean/CosmicBackreaction/External/TauCeti/: shortened copies of the modules needed
+  for Obata's sphere rigidity theorem, placed in the CosmicBackreaction.External
+  namespace and adapted from Lean 4.37.0 to Lean 4.35.0. Each file retains its
+  original copyright header and states its source commit in its header comment. In
+  PaperLib/Geometry/Riemannian/SpaceForm.lean one proof was changed, its header says where.

@@ -590,17 +590,7 @@ def Buchert2000Domain : Prop :=
 
 end
 
-/-- **Outside result (Obata 1962, Theorem A), for closed 3-manifolds.** A closed connected Riemannian
-manifold with a non-constant function `f` with `D²f = -c² f g`, `c > 0`, is isometric to the round sphere
-of radius `1/c`. -/
-def Obata1962 : Prop :=
-  ∀ (Y : Type) [TopologicalSpace Y] [ChartedSpace Coord3 Y] [IsManifold (𝓡 3) ∞ Y] [T2Space Y]
-    [CompactSpace Y] [ConnectedSpace Y] (h : Metric3 Y) (f : Y → ℝ) (c : ℝ), 0 < c →
-    ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f → (∃ y z, f y ≠ f z) →
-    (∀ y, h.hessian f y (here y) = (-(c ^ 2) * f y) • h.coeff y (here y)) →
-    h.IsRoundSphere (1 / c)
-
-/-! ## The compared theorems, with open proofs -/
+/-! ## The compared theorems, with open proofs. In every theorem on a closed manifold with `θ` and `φ` the function `φ` is a smooth expansion potential of `θ`, `Δφ = θ - ⟨θ⟩`, and `S`, `K`, `d`, `B` are formed with it. Theorem 6 is about a compact domain, there `φ` solves the Neumann problem. -/
 
 section Closed
 
@@ -635,9 +625,9 @@ theorem theorem_1_1 {θ φ : X → ℝ} (hθ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ)
       (∃ x i, g.gradient φ x i ≠ 0) ∧
         ∀ x, g.hessian φ x (here x) = (1 / 3 * g.laplacian φ x) • g.coeff x (here x)) := by sorry
 
-/-- **Theorem 1 (1), the eigenfunction case.** Assume Obata's theorem. If `Var(θ) > 0`, `K = 2/3` and `-Δφ = λφ`, then
+/-- **Theorem 1 (1), the eigenfunction case.** If `Var(θ) > 0`, `K = 2/3` and `-Δφ = λφ`, then
 `(Σ, g)` is a round 3-sphere, and `λ = 3/r²` is its eigenvalue with `ℓ = 1`. -/
-theorem theorem_1_1_obata (obata : Obata1962) {θ φ : X → ℝ} (hθ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ θ)
+theorem theorem_1_1_obata {θ φ : X → ℝ} (hθ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ θ)
     (hvar : 0 < g.variance θ) (hφ : g.IsPotential θ φ) (heq : g.alignment θ φ = 2 / 3) {l : ℝ}
     (heig : ∀ x, -g.laplacian φ x = l * φ x) :
     ∃ r : ℝ, g.IsRoundSphere r ∧ l = 3 / r ^ 2 := by sorry
@@ -739,7 +729,8 @@ end Dust
 
 /-- **Theorem 2.** On a closed slice of irrotational dust with `Rᵢⱼ ≥ 0` and `⟨ρ⟩ ≥ 0` there is no positive
 backreaction, and the scale factor `a = V^(1/3)` of the volume `V` has `ä ≤ 0`. If `H ≠ 0`, then
-`q ≥ Ω_m/2 + ⟨|σT|²⟩/(3H²) ≥ Ω_m/2`, and `q > 0` if `⟨ρ⟩ > 0`. -/
+`q ≥ Ω_m/2 + ⟨|σT|²⟩/(3H²) ≥ Ω_m/2`, and `q > 0` if `⟨ρ⟩ > 0`. `σL` and `σT` are the parts of a York
+decomposition of the shear `σ`. -/
 theorem theorem_2 (D : DustSpacetime X) {t : ℝ} (ht : t ∈ D.I)
     (hR : (D.γ t).RicciGE 0) (hρ : 0 ≤ D.meanDensity t) {σL σT : SymTensor X}
     (hY : (D.γ t).IsYork (D.σ t) σL σT) :
@@ -772,7 +763,7 @@ theorem theorem_5_1_threshold {K V M : ℝ} (hK : K < 2 / 3) (hM : M < 2 / 3 * V
 /-- **Theorem 5 (1).** In a closed irrotational dust spacetime with `⟨ρ⟩ > 0`, acceleration `ä > 0` requires
 `Var(θ) > 0`, `K < 0`, `⅔ Var(θ) > M` and `(-K/d) Var(θ) > M`, where `M = 4πG⟨ρ⟩ + ⟨|σT|²⟩`, and also
 `-K > M / (Var(θ) - (3/2) M)`. The last two conditions are equivalent for all numbers `K < 2/3` and `M < ⅔ V`, see
-`theorem_5_1_threshold`. -/
+`theorem_5_1_threshold`. `σL` and `σT` are the parts of a York decomposition of the shear `σ`. -/
 theorem theorem_5_1 (D : DustSpacetime X) {t : ℝ} (ht : t ∈ D.I)
     (hρ : 0 < D.meanDensity t) (hacc : 0 < deriv (deriv D.scale) t) {φ : X → ℝ}
     (hφ : (D.γ t).IsPotential (D.θ t) φ) {σL σT : SymTensor X} (hY : (D.γ t).IsYork (D.σ t) σL σT) :
@@ -818,9 +809,9 @@ theorem theorem_3_1_sphere (g : Metric3 Sphere3)
         g.MomentumConstraint θ σ ∧ g.backreaction θ σ = g.ceiling θ φ ∧
         g.backreaction θ σ = -2 / (n * (n + 2) - 3) * g.variance θ ∧ g.backreaction θ σ < 0 := by sorry
 
-/-- **Theorem 3 (2), the spectral-gap ceiling.** Let `Var(θ) > 0`, let `σ` be a trace-free solution of the momentum
+/-- **Theorem 3 (2), the spectral-gap ceiling.** Let `θ` be smooth, `Var(θ) > 0`, let `σ` be a trace-free solution of the momentum
 constraint, and `Rᵢⱼ ≥ -κ γᵢⱼ` with `κ ≥ 0`. Then `Q ≤ κ/(λ₁ + (3/2)κ) Var(θ) - ⟨|σT|²⟩`. The condition `λ₁ > 0` of the
-paper is not needed. -/
+paper is not needed. `σL` and `σT` are the parts of a York decomposition of `σ`. -/
 theorem theorem_3_2 (g : Metric3 X) {κ : ℝ} (hκ : 0 ≤ κ) (hR : g.RicciGE (-κ))
     {θ : X → ℝ} (hθ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ θ) (hvar : 0 < g.variance θ) {σ σL σT : SymTensor X}
     (htr : g.TraceFree σ) (hmom : g.MomentumConstraint θ σ) (hY : g.IsYork σ σL σT) :
@@ -895,7 +886,7 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace Coord3 X] [IsManifold (�
   [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X] (g : Metric3 X) (U : SmoothDomain X)
 
 /-- **The boundary integral exists.** For every `u` that is continuous on some layer `{-δ ≤ f ≤ 0}`, `δ > 0`, the
-averages over the layers `{-ε < f < 0}` converge for `ε → 0`. -/
+averages over the layers `{-ε < f < 0}` converge for `ε → 0` from above. -/
 theorem boundaryIntegral_tendsto {u : X → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hu : ContinuousOn u {x | -δ ≤ U.f x ∧ U.f x ≤ 0}) :
     Tendsto (fun ε ↦ 1 / ε * ∫ x in U.layer ε, u x * g.gradNorm U.f x ∂g.vol) (𝓝[>] (0 : ℝ))
@@ -957,7 +948,7 @@ theorem theorem_6_acceleration (D : DustSpacetime X) {t : ℝ} (ht : t ∈ D.I)
 
 end Domain
 
-/-- **Theorem 6, spherically symmetric balls.** On the ball of radius `R` in flat space let `θ` be radial and let `φ` be
+/-- **Theorem 6, spherically symmetric balls.** On the ball of radius `R > 0` in flat space let `θ` be radial and let `φ` be
 any solution of the Neumann problem `Δφ = θ - ⟨θ⟩`, `∂_ν φ = 0`. Then the whole gradient of `φ` vanishes on the sphere
 `|y| = R`, so `∇^∂ φ = 0` there. -/
 theorem theorem_6_ball {R : ℝ} (hR : 0 < R) {θ φ : Coord3 → ℝ} (hθ : ContDiff ℝ ∞ θ) (hφ : ContDiff ℝ ∞ φ)
@@ -968,7 +959,7 @@ theorem theorem_6_ball {R : ℝ} (hR : 0 < R) {θ φ : Coord3 → ℝ} (hθ : Co
     ∀ y, ‖y‖ = R → ∀ i, partialCoord i φ y = 0 := by sorry
 
 /-- **Theorem 6, radial flow in a flat ball.** Let `θ` be radial and smooth, and let `σ` be a smooth radial trace-free
-solution of the momentum constraint `∂ⱼσᵢⱼ = ⅔ ∂ᵢθ` on the closed ball of radius `R` in `ℝ³`, `σᵢⱼ(y) = s(|y|) (yᵢyⱼ/|y|² - δᵢⱼ/3)`
+solution of the momentum constraint `∂ⱼσᵢⱼ = ⅔ ∂ᵢθ` on the closed ball of radius `R > 0` in `ℝ³`, `σᵢⱼ(y) = s(|y|) (yᵢyⱼ/|y|² - δᵢⱼ/3)`
 for `y ≠ 0`. Then `Q = ⅔ Var(θ) - ⟨|σ|²⟩ = 0`. -/
 theorem theorem_6_radial {R : ℝ} (hR : 0 < R) {θ : Coord3 → ℝ} {σ : Coord3 → Mat3} (hθ : ContDiff ℝ ∞ θ)
     (hσ : ∀ i j, ContDiff ℝ ∞ fun y ↦ σ y i j) {t s : ℝ → ℝ} (hθr : ∀ y, ‖y‖ ≤ R → θ y = t ‖y‖)

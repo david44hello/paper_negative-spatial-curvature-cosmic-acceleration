@@ -24,7 +24,7 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace Coord3 X] [IsManifold (�
   [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X] (g : Metric3 X) (U : SmoothDomain X)
 
 /-- **The boundary integral exists.** For every `u` that is continuous on some layer `{-δ ≤ f ≤ 0}`, `δ > 0`, the
-averages over the layers `{-ε < f < 0}` converge for `ε → 0`. -/
+averages over the layers `{-ε < f < 0}` converge for `ε → 0` from above. -/
 theorem boundaryIntegral_tendsto {u : X → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hu : ContinuousOn u {x | -δ ≤ U.f x ∧ U.f x ≤ 0}) :
     Tendsto (fun ε ↦ 1 / ε * ∫ x in U.layer ε, u x * g.gradNorm U.f x ∂g.vol) (𝓝[>] (0 : ℝ))

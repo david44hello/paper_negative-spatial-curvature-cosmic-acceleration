@@ -583,16 +583,6 @@ def Buchert2000Domain : Prop :=
 
 end
 
-/-- **Outside result (Obata 1962, Theorem A), for closed 3-manifolds.** A closed connected Riemannian
-manifold with a non-constant function `f` with `D²f = -c² f g`, `c > 0`, is isometric to the round sphere
-of radius `1/c`. -/
-def Obata1962 : Prop :=
-  ∀ (Y : Type) [TopologicalSpace Y] [ChartedSpace Coord3 Y] [IsManifold (𝓡 3) ∞ Y] [T2Space Y]
-    [CompactSpace Y] [ConnectedSpace Y] (h : Metric3 Y) (f : Y → ℝ) (c : ℝ), 0 < c →
-    ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f → (∃ y z, f y ≠ f z) →
-    (∀ y, h.hessian f y (here y) = (-(c ^ 2) * f y) • h.coeff y (here y)) →
-    h.IsRoundSphere (1 / c)
-
 end CosmicBackreaction
 
 end

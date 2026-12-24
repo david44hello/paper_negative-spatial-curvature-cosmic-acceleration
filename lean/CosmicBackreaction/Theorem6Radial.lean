@@ -242,7 +242,7 @@ end Radial
 
 open Radial in
 /-- **Theorem 6, radial flow in a flat ball.** Let `θ` be radial and smooth, and let `σ` be a smooth radial trace-free
-solution of the momentum constraint `∂ⱼσᵢⱼ = ⅔ ∂ᵢθ` on the closed ball of radius `R` in `ℝ³`, `σᵢⱼ(y) = s(|y|) (yᵢyⱼ/|y|² - δᵢⱼ/3)`
+solution of the momentum constraint `∂ⱼσᵢⱼ = ⅔ ∂ᵢθ` on the closed ball of radius `R > 0` in `ℝ³`, `σᵢⱼ(y) = s(|y|) (yᵢyⱼ/|y|² - δᵢⱼ/3)`
 for `y ≠ 0`. Then `Q = ⅔ Var(θ) - ⟨|σ|²⟩ = 0`. -/
 theorem theorem_6_radial {R : ℝ} (hR : 0 < R) {θ : Coord3 → ℝ} {σ : Coord3 → Mat3} (hθ : ContDiff ℝ ∞ θ)
     (hσ : ∀ i j, ContDiff ℝ ∞ fun y ↦ σ y i j) {t s : ℝ → ℝ} (hθr : ∀ y, ‖y‖ ≤ R → θ y = t ‖y‖)
