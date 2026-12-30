@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-30 12:15:43 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `51f91bc1192ff15f7cb64e2e5ec63b23c158122c0885b01e8d7a34bc6235fef3`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-30 12:15:37 UTC** (signed by DigiCert, serial `0x963075630D82B364E704F34B97FF89`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-30 12:15 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #982305 at 2026-12-30 12:19:26 UTC** (block hash `0000000000000000000118fce908c5744594784f9b2449028759de492396c167`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `51f91bc1192ff15f7cb64e2e5ec63b23c158122c0885b01e8d7a34bc6235fef3`) at **`2026-12-30 12:15:37 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `negative_spatial_curvature_cosmic_acceleration_v3.pdf.tsr` certifies `negative_spatial_curvature_cosmic_acceleration_v3.pdf` (SHA-256 `b6b876cba0050a6c2e647063e6469d6d2edd3a2cf0d3abae17c60ecec146c93f`) at **`2026-12-30 12:15:37 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `51f91bc1192ff15f7cb64e2e5ec63b23c158122c0885b01e8d7a34bc6235fef3`) — **Pending Bitcoin confirmation — submitted 2026-12-30 12:15 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `negative_spatial_curvature_cosmic_acceleration_v3.pdf.ots` certifies `negative_spatial_curvature_cosmic_acceleration_v3.pdf` (SHA-256 `b6b876cba0050a6c2e647063e6469d6d2edd3a2cf0d3abae17c60ecec146c93f`) — **Pending Bitcoin confirmation — submitted 2026-12-30 12:15 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `51f91bc1192ff15f7cb64e2e5ec63b23c158122c0885b01e8d7a34bc6235fef3`) — **Confirmed in Bitcoin block #982305 at `2026-12-30 12:19:26 UTC`** (block `0000000000000000000118fce908c5744594784f9b2449028759de492396c167`).
+- **OpenTimestamps (`.ots`):** `negative_spatial_curvature_cosmic_acceleration_v3.pdf.ots` certifies `negative_spatial_curvature_cosmic_acceleration_v3.pdf` (SHA-256 `b6b876cba0050a6c2e647063e6469d6d2edd3a2cf0d3abae17c60ecec146c93f`) — **Confirmed in Bitcoin block #982305 at `2026-12-30 12:19:26 UTC`** (block `0000000000000000000118fce908c5744594784f9b2449028759de492396c167`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25790379
