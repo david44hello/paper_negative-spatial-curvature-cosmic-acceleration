@@ -1,0 +1,751 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx}
+\usepackage{cite,needspace}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
+\hypersetup{
+  pdftitle={Only Negative Spatial Curvature Unlocks Cosmic Acceleration Without Dark Energy},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{question}[conjecture]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Jcal}{\mathcal{J}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\avg}[1]{\langle #1 \rangle}
+\newcommand{\TT}{\mathrm{TT}}
+
+\title[Negative Spatial Curvature and Cosmic Acceleration]{Only Negative Spatial Curvature Unlocks Cosmic Acceleration Without Dark Energy}
+\author{Dave Goel}
+\subjclass[2020]{Primary 83F05; Secondary 83C05, 53C21, 83-08}
+\keywords{cosmological backreaction, general relativity, Ricci--Bochner identity, York decomposition, spatial curvature, numerical relativity}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25482473}{December 21, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/ANNCS.LHRXY}{mathpreprints.org/ANNCS.LHRXY}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Can an uneven distribution of matter speed up the expansion of the universe without dark energy? Green and Wald showed that short-wavelength perturbations of a smooth background cannot imitate dark energy if matter satisfies the weak energy condition. We use the exact Einstein constraint equations for a closed universe filled with irrotational dust of positive density, and assume no background and no symmetry. We prove a formula for the backreaction, the term by which uneven expansion and shear change the acceleration, and deduce a sharp upper bound whose sign is opposite to that of a weighted mean of the Ricci curvature. Without a cosmological constant the scale factor, which is the cube root of the volume, can accelerate only if the Ricci curvature is negative somewhere. We construct an explicit three-torus on which it does accelerate, with deceleration parameter $-1921/5476\approx-0.351$. On conformally flat tori the mean scalar curvature is never negative, and yet the backreaction can be almost four times as large as acceleration requires. The factor $4$ is the supremum, and it is not attained. When we evolve the explicit torus numerically, the acceleration ends after the volume has grown by $45\%$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/ANNCS.LHRXY}{mathpreprints.org/ANNCS.LHRXY} and \href{https://github.com/david44hello/paper_negative-spatial-curvature-cosmic-acceleration/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-21, 09:53 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25482473}{doi:10.5281/zenodo.25482473} (latest \href{https://doi.org/10.5281/zenodo.25482472}{25482472}) \textperiodcentered{} \href{https://github.com/david44hello/paper_negative-spatial-curvature-cosmic-acceleration/tree/v1}{GitHub v1}
+\item \textbf{2026-12-23, 11:10 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25558081}{doi:10.5281/zenodo.25558081} \textperiodcentered{} \href{https://github.com/david44hello/paper_negative-spatial-curvature-cosmic-acceleration/tree/v2}{GitHub v2}
+\item \textbf{2026-12-30, 12:15 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25790379}{doi:10.5281/zenodo.25790379} \textperiodcentered{} \href{https://github.com/david44hello/paper_negative-spatial-curvature-cosmic-acceleration/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_negative-spatial-curvature-cosmic-acceleration/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+The expansion of the universe is speeding up, and the usual explanation, dark energy, is not understood. Einstein's equations are nonlinear, so a lumpy universe need not expand on average like a smooth one. This effect is called backreaction, and for more than twenty years cosmologists have disagreed about whether it could replace dark energy or is negligible~\cite{BuchertRasanen2012,Buchert2015,Clarkson2011,GreenWald2014,IshibashiWald2006,Rasanen2011}. Whether averaging can play an important role in cosmology is Problem~PF3 in Coley's list of open problems in mathematical physics~\cite{Coley2017}. The study report for ESA's Euclid satellite names backreaction among the explanations of dark energy that Euclid can test~\cite{Euclid2009}.
+
+In this paper we consider closed slices of a universe filled with dust of positive density, without a cosmological constant. We show that the scale factor of such a slice, which is the cube root of its volume, can accelerate only if the Ricci curvature of the slice is negative somewhere. We also give an explicit example in which it does accelerate.
+
+\suppressfloats[t]
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/fig_front1_alignment.pdf}
+\caption{How large the backreaction on a closed dust slice can be. The vertical axis is $\Qcal_\Sigma/\Var_\Sigma(\theta)$. The horizontal axis is the number $\Kcal_\phi$ defined in~\eqref{eq:intro_K}, which measures the Ricci curvature along the gradient of the expansion potential $\phi$. (a)~The bound $\tfrac23\Var_\Sigma(\theta)$ is immediate from the definition, and no better bound in terms of $\Kcal_\phi$ was known. If the Ricci curvature is nowhere negative, an inequality of Cheng~\cite{Cheng2014} also excludes the hatched region. The dot, repeated in~(b), marks the value zero that Buchert and Ehlers found for Newtonian tori. (b)~The green curve is the sharp bound of Theorem~\ref{thm:master}, which excludes the dark red region. Spheres and hyperbolic manifolds lie on it (Theorem~\ref{thm:saturation}, shown for $\ell=2,3,4$ and for four sample values of $\lambda$). Acceleration with $\Lambda=0$ and positive density is possible only in the dark green region, and never for $\Kcal_\phi\ge0$ (Theorem~\ref{thm:accel}(1)). The star is the explicit accelerating torus of Theorem~\ref{thm:accel}, and the small dots are the computed tori of Section~\ref{sec:elliptic}.}
+\label{fig:front}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_front2_conformal.pdf}
+\caption{Conformally flat tori with positive density. The volume accelerates when the ratio $\Qcal/(4\pi G\avg{\rho})$ exceeds $1$ (dashed line). (a)~The averaged Hamiltonian constraint excludes the region above the sloping line, and a standard identity excludes negative mean scalar curvature. Therefore the ratio stays below $4$. (b)~It comes as close to $4$ as we like but never reaches it (Corollary~\ref{cor:conformal_sup}, open circle).}
+\label{fig:front_conf}
+\end{figure}
+
+Buchert~\cite{Buchert2000} made the question precise. Consider irrotational dust with no cosmological constant, and let $\Sigma$ be a closed slice on which the proper time of the dust is constant. We write $\avg{\,\cdot\,}_\Sigma$ for the volume average, $\rho$ for the density, $\theta$ for the expansion rate and $\sigma$ for the shear of the dust. If $a_\Sigma$ is the cube root of the volume of $\Sigma$, then
+\begin{equation}\label{eq:intro_buchert}
+3\,\frac{\ddot a_\Sigma}{a_\Sigma} \;=\; -4\pi G\avg{\rho}_\Sigma + \Qcal_\Sigma,
+\qquad
+\Qcal_\Sigma \;=\; \tfrac23\Var_\Sigma(\theta)-\avg{|\sigma|^2}_\Sigma .
+\end{equation}
+As usual in cosmology, we say that the volume accelerates if $\ddot a_\Sigma>0$. Matter slows the expansion down. The backreaction $\Qcal_\Sigma$ can act in either direction, because uneven expansion raises it and shear lowers it. The volume accelerates exactly when $\Qcal_\Sigma>4\pi G\avg{\rho}_\Sigma$, and so the question is how large $\Qcal_\Sigma$ can be.
+
+Several answers were known. On a torus in Newtonian gravity $\Qcal$ vanishes, as Buchert and Ehlers~\cite{BuchertEhlers1997} proved. In general relativity, Ishibashi and Wald~\cite{IshibashiWald2006} argued that the effect is negligible in our universe. Green and Wald~\cite{GreenWald2011,GreenWald2014} proved that short-wavelength perturbations of a smooth background cannot imitate dark energy if matter satisfies the weak energy condition. Buchert and others~\cite{Buchert2015} replied that such a theorem depends on its background and does not describe averages.
+
+In the other direction, there are explicit dust models with $\Lambda=0$ in which the volume of a region accelerates~\cite{ChuangGuHwang2008,Kai2007,NambuTanimoto2005}. For spherical regions Sussman~\cite{Sussman2011} showed that this happens only where the local spatial curvature is negative, even if its average is positive (see also~\cite{CliftonSussman2019,Sussman2008}). Simulations of the full Einstein equations, started from data close to the Einstein--de Sitter model, find a very small global effect~\cite{BentivegnaBruni2016,Macpherson2019} and an average expansion close to Friedmann's~\cite{Giblin2016}. A reconstruction of our cosmic neighborhood gives a regional backreaction of at most about one percent~\cite{Galoppo2026}. A recent argument based on the matter power spectrum proposes lower bounds, which rest on a conjecture~\cite{Osano2026}.
+
+None of these results says, for a general closed slice, how the curvature of space limits the backreaction and when the limit is reached. We answer both questions.
+
+\subsection{Main results}
+Let $(\Sigma,\gamma_{ij})$ be a closed, connected slice with Levi-Civita connection $D$ and Ricci tensor $\Rcal_{ij}$, and suppose that $\theta$ is not constant. We solve
+\[
+\Delta_\gamma\phi=\theta-\avg{\theta}_\Sigma
+\]
+on $\Sigma$. The potential $\phi$ turns the uneven expansion into a vector field $D\phi$, and the momentum constraint relates this field to the shear. The number
+\begin{equation}\label{eq:intro_K}
+\Kcal_\phi \;=\; \frac{\avg{\Rcal_{ij}D^i\phi\,D^j\phi}_\Sigma}{\Var_\Sigma(\theta)}
+\end{equation}
+measures the Ricci curvature in the direction of $D\phi$. It is negative when space is, on average, negatively curved in this direction. Our main result says that this one number controls the backreaction.
+
+The momentum constraint implies $\Kcal_\phi<\tfrac23$. We put $d=1-\tfrac32\Kcal_\phi>0$ and let $S$ be twice the trace-free part of the Hessian of $\phi$. By York's decomposition~\cite{York1973} the shear is the sum of two orthogonal parts, a longitudinal part $\sigma^L$ and a transverse-traceless part $\sigma^{\TT}$. Theorem~\ref{thm:master} states that
+\begin{equation}\label{eq:intro_identity}
+\Qcal_\Sigma \;=\; \frac{-\Kcal_\phi}{1-\tfrac32\Kcal_\phi}\,\Var_\Sigma(\theta)
+\;-\;\avg{|\sigma^{\TT}|^2}_\Sigma
+\;-\;\avg{\bigl|\sigma^L-\tfrac1{2d}S\bigr|^2}_\Sigma .
+\end{equation}
+The last two terms can only lower $\Qcal_\Sigma$. The first term is therefore an upper bound, and it is the curve in Figure~\ref{fig:front}(b). It is attained on round spheres and on compact hyperbolic manifolds (Theorem~\ref{thm:saturation}). For negative $\Kcal_\phi$ it is attained at every value, on suitable tori (Section~\ref{sec:theorems}). The bound is therefore sharp.
+
+The sign of this bound is opposite to the sign of $\Kcal_\phi$, and this decides when acceleration is possible.
+
+\smallskip
+\noindent\emph{Non-negative Ricci curvature forbids acceleration.} If $\Rcal_{ij}\ge0$ and $\avg{\rho}_\Sigma\ge0$, then $\Qcal_\Sigma\le0$ and $\ddot a_\Sigma\le0$, for any density contrast (Theorem~\ref{thm:nogo}).
+
+\smallskip
+\noindent\emph{Negative Ricci curvature allows acceleration.} On the three-torus we write down a metric, an expansion rate and a shear in terms of trigonometric polynomials and their exponentials. These data satisfy the constraints, the density is positive everywhere, and the deceleration parameter is $q_\Sigma=-1921/5476\approx-0.351$ (Theorem~\ref{thm:accel}). The mean scalar curvature of this torus is small, $\Omega_\Rcal=6/1369\approx0.0044$. What matters is the Ricci curvature in the direction of $D\phi$ in proportion to the variance, and here $\Kcal_\phi\approx-2.0$.
+
+\smallskip
+\noindent\emph{Positive mean scalar curvature does not prevent acceleration.} It is well known that a conformally flat torus never has negative mean scalar curvature (Theorem~\ref{thm:conformal}). Its volume can still accelerate, and for positive density the supremum of $\Qcal/(4\pi G\avg{\rho})$ is exactly $4$ (Corollary~\ref{cor:conformal_sup}, Figure~\ref{fig:front_conf}).
+
+\smallskip
+The same method covers bounded regions, where a boundary term can make the backreaction positive even in flat space (Theorem~\ref{thm:reilly}), and slices with momentum density in any spacetime (Theorem~\ref{thm:fluid}). For weak potentials it shows how small $\Kcal_\phi$ is (Proposition~\ref{prop:weakfield}).
+
+The proof of Theorem~\ref{thm:master} rests on an almost-Schur inequality for $\sigma^L$. De Lellis and Topping~\cite{DeLellisTopping2012} proved the first inequality of this kind, for the Ricci tensor, and Cheng~\cite{Cheng2014} extended it to symmetric tensors with a divergence constraint. Applied to the extrinsic curvature, Cheng's Theorem~1.7 gives $\Qcal_\Sigma\le0$ for non-negative Ricci curvature. It also gives the inequality of Theorem~\ref{thm:saturation}(2) without the $\sigma^{\TT}$ term. We replace the lower bound on the Ricci curvature by the number $\Kcal_\phi$, keep the remainder, and draw the consequences for acceleration. The orthogonal splitting of the shear was brought into relativistic averaging by Buchert and Carfora~\cite{BuchertCarfora2008}.
+
+In Section~\ref{sec:elliptic} we compare the bounds with numerical solutions of the constraints. In Section~\ref{sec:evolution} we evolve the data by the full Einstein--dust equations. The explicit torus keeps accelerating until its volume has grown by $45\%$, and then it decelerates. All our statements concern the volume of space on slices of constant proper time. They do not describe the distances and redshifts that an observer measures along light rays (Section~\ref{sec:discussion}).
+
+Subsequent to the first version of this paper, Maeda~\cite{Maeda2026} derived a related identity for $\Qcal$, which also gives $\Qcal\le0$ for non-negative Ricci curvature. Maeda's paper studies the growth of volume on slices of constant expansion rate.
+
+\subsection{Idea of the proof}\label{sec:idea}
+Uneven expansion costs shear, and the price depends on the curvature. To see this we compare the shear with the tensor
+\[
+S=2\bigl(D^2\phi-\tfrac13(\Delta_\gamma\phi)\,\gamma\bigr).
+\]
+We integrate by parts and use the momentum constraint $D^j\sigma_{ij}=\tfrac23D_i\theta$. This gives the inner product of the longitudinal shear with $S$,
+\[
+\avg{\sigma^L_{ij}S^{ij}}_\Sigma=\tfrac43\Var_\Sigma(\theta).
+\]
+Bochner's formula gives the length of $S$, and here the Ricci curvature enters:
+\[
+\avg{|S|^2}_\Sigma=\tfrac83\bigl(1-\tfrac32\Kcal_\phi\bigr)\Var_\Sigma(\theta)=\tfrac83\,d\,\Var_\Sigma(\theta).
+\]
+Among all tensors that have this inner product with $S$, the shortest is the multiple $S/(2d)$ of $S$ itself. By Pythagoras,
+\[
+\avg{|\sigma^L|^2}_\Sigma=\frac{2}{3d}\Var_\Sigma(\theta)+\avg{\bigl|\sigma^L-\tfrac1{2d}S\bigr|^2}_\Sigma .
+\]
+We insert this into the definition of $\Qcal_\Sigma$ in~\eqref{eq:intro_buchert}. Since $\sigma^L$ and $\sigma^{\TT}$ are orthogonal and $\tfrac23(1-1/d)=-\Kcal_\phi/d$, we obtain~\eqref{eq:intro_identity}.
+
+If $\Rcal_{ij}\ge0$, then $\Kcal_\phi\ge0$ and $d\le1$. In this case $\avg{|\sigma^L|^2}_\Sigma\ge\tfrac23\Var_\Sigma(\theta)$, so the shear takes away at least as much as the uneven expansion contributes. Negative curvature makes $S$ longer, since then $d>1$. A smaller multiple of $S$ is enough to satisfy the momentum constraint. Less shear is needed, and $\Qcal_\Sigma$ can be positive.
+
+For the explicit torus we let everything depend on one coordinate $z$. The momentum constraint is then a single ordinary differential equation, and we find a solution in trigonometric polynomials. The density becomes a polynomial of degree eight in $\cos z$. To prove that it is positive on $[-1,1]$ we change the variable so that all coefficients become positive. For conformally flat tori the bound $4$ follows from the averaged Hamiltonian constraint and Theorem~\ref{thm:conformal}. To approach it, we choose a conformal factor that puts almost all of the volume into two slabs which expand at very different rates, and we place the necessary shear where there is almost no volume.
+
+\section{Setting and constraint equations}\label{sec:setup}
+Let $(\Sigma, \gamma_{ij})$ be a smooth, connected, orientable Riemannian $3$-manifold (closed in Sections~\ref{sec:theorems} and~\ref{sec:fluid}, and compact with smooth boundary $\partial\Dcal$ in Section~\ref{sec:subdomain}) embedded as a spacelike hypersurface in a $(3+1)$-dimensional spacetime $(M^4, g_{\mu\nu})$ of signature $(-,+,+,+)$ obeying Einstein's equations $G_{\mu\nu} = 8\pi G T_{\mu\nu}$ with $\Lambda = 0$. Let $D_i$ be the Levi-Civita connection of $\gamma_{ij}$, $\Delta_\gamma = \gamma^{ij} D_i D_j$ the Laplace--Beltrami operator, $\Rcal_{ij}$ the $3$-Ricci tensor, and $\Rcal = \gamma^{ij}\Rcal_{ij}$ the $3$-scalar curvature.
+
+With future-directed unit normal $n^\mu$ and extrinsic curvature $K_{ij} = -\tfrac{1}{2}\mathcal{L}_n\gamma_{ij}$, we decompose $K_{ij} = -\tfrac{1}{3}\theta\gamma_{ij} - \sigma_{ij}$, where $\theta = -K^i{}_i$ is the expansion scalar and $\sigma_{ij}$ is symmetric and trace-free ($\sigma^i{}_i = 0$), with $\sigma^2 \equiv \tfrac{1}{2}\sigma_{ij}\sigma^{ij}$ and $|\sigma|^2 \equiv \sigma_{ij}\sigma^{ij} = 2\sigma^2$. The exact $3+1$ Hamiltonian and momentum constraints are
+\begin{align}
+\Rcal + \tfrac{2}{3}\theta^2 - |\sigma|^2 &= 16\pi G \rho, \label{eq:ham}\\
+D^j \sigma_{ij} &= \tfrac{2}{3} D_i \theta - 8\pi G j_i, \label{eq:mom}
+\end{align}
+where $\rho = T_{\mu\nu}n^\mu n^\nu$ and $j_i = -T_{\mu\nu}n^\mu \gamma^\nu{}_i$. For irrotational dust in comoving synchronous slicing ($n^\mu = u^\mu$), $j_i \equiv 0$.
+
+Writing $dV = \sqrt{\det\gamma}\,d^3x$, $V_\Sigma = \int_\Sigma dV$, $\avg{f}_\Sigma = V_\Sigma^{-1}\int_\Sigma f\,dV$, and $\Var_\Sigma(\theta) = \avg{(\theta - \avg{\theta}_\Sigma)^2}_\Sigma$, Buchert's kinematic backreaction scalar is
+\begin{equation}\label{eq:Qdef}
+\Qcal_\Sigma \;\equiv\; \tfrac{2}{3}\Var_\Sigma(\theta) - 2\avg{\sigma^2}_\Sigma \;=\; \tfrac{2}{3}\Var_\Sigma(\theta) - \avg{|\sigma|^2}_\Sigma.
+\end{equation}
+For irrotational dust ($\Lambda = 0$) with volume scale factor $a_\Sigma(t) = (V_\Sigma(t)/V_{\Sigma,0})^{1/3}$ and $H_\Sigma = \dot{a}_\Sigma/a_\Sigma = \tfrac{1}{3}\avg{\theta}_\Sigma$, volume averaging yields the exact Buchert equations~\cite{Buchert2000}:
+\begin{align}
+3 H_\Sigma^2 &= 8\pi G \avg{\rho}_\Sigma - \tfrac{1}{2}\avg{\Rcal}_\Sigma - \tfrac{1}{2}\Qcal_\Sigma, \label{eq:buchert_friedmann}\\
+3\frac{\ddot{a}_\Sigma}{a_\Sigma} &= -4\pi G \avg{\rho}_\Sigma + \Qcal_\Sigma, \label{eq:buchert_raych}\\
+0 &= \partial_t\!\left(a_\Sigma^6 \Qcal_\Sigma\right) + a_\Sigma^4 \partial_t\!\left(a_\Sigma^2 \avg{\Rcal}_\Sigma\right). \label{eq:buchert_integ}
+\end{align}
+Whenever $H_\Sigma \neq 0$, defining $\Omega_m = 8\pi G\avg{\rho}_\Sigma / (3 H_\Sigma^2)$, $\Omega_{\Rcal} = -\avg{\Rcal}_\Sigma / (6 H_\Sigma^2)$, and $\Omega_{\Qcal} = -\Qcal_\Sigma / (6 H_\Sigma^2)$, Eq.~\eqref{eq:buchert_friedmann} reads $\Omega_m + \Omega_{\Rcal} + \Omega_{\Qcal} = 1$, and Eq.~\eqref{eq:buchert_raych} gives the global spatial-volume deceleration parameter
+\begin{equation}\label{eq:qeff}
+q_\Sigma \;\equiv\; -\frac{\ddot{a}_\Sigma a_\Sigma}{\dot{a}_\Sigma^2} \;=\; \tfrac{1}{2}\Omega_m + 2\Omega_{\Qcal}.
+\end{equation}
+At turnaround instants ($H_\Sigma = 0$), Eq.~\eqref{eq:buchert_raych} remains well defined in unnormalized form $3\ddot{a}_\Sigma/a_\Sigma = -4\pi G\avg{\rho}_\Sigma + \Qcal_\Sigma$.
+
+\section{Bounds on the backreaction}\label{sec:theorems}
+
+\subsection*{The identity}
+Part~(2) of the following theorem is the identity~\eqref{eq:intro_identity}. Part~(1) describes the degenerate case $S=0$, which part~(2) excludes for dust, and part~(3) is the case of constant expansion. We repeat the definitions so that the statement can be read on its own.
+
+\begin{theorem}[Exact identity and sharp bound]\label{thm:master}
+Let $(\Sigma, \gamma_{ij})$ be a closed, connected smooth Riemannian $3$-manifold. For any smooth non-constant scalar field $\theta \in C^\infty(\Sigma)$ ($\Var_\Sigma(\theta) > 0$), let $\phi \in C^\infty(\Sigma)$ solve $\Delta_\gamma \phi = \theta - \avg{\theta}_\Sigma$ (unique up to an additive constant by elliptic regularity on connected $\Sigma$), let $S_{ij} \equiv (L(D\phi))_{ij} = 2\bigl(D_i D_j\phi - \tfrac{1}{3}\gamma_{ij}\Delta_\gamma\phi\bigr)$, and define the dimensionless Ricci--gradient alignment ratio
+\begin{equation}\label{eq:Kphi}
+\Kcal_\phi \;\equiv\; \frac{\avg{\Rcal_{ij} D^i\phi D^j\phi}_\Sigma}{\Var_\Sigma(\theta)}, \qquad d \;\equiv\; 1 - \tfrac{3}{2}\Kcal_\phi.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item \emph{(A priori geometric bound)} Always $\Kcal_\phi \le \tfrac{2}{3}$ ($d \ge 0$), with equality $\Kcal_\phi = \tfrac{2}{3}$ if and only if $S_{ij} \equiv 0$, i.e., $D\phi$ is a non-trivial conformal gradient vector field ($D^2\phi = \tfrac{1}{3}(\Delta_\gamma\phi)\gamma$). On closed $3$-manifolds this includes non-round rotationally symmetric warped-sphere metrics $\gamma = dr^2 + h(r)^2 g_{S^2}$ with $\phi'(r) = h(r)$; when $\phi$ is additionally a Laplace--Beltrami eigenfunction ($-\Delta_\gamma\phi = \lambda\phi$), Obata's rigidity theorem~\cite{Obata1962} restricts $(\Sigma, \gamma)$ to a round $3$-sphere with $\ell = 1$.
+  \item \emph{(Exact remainder identity and momentum-constraint bound)} If $(\theta, \sigma_{ij})$, with $\sigma_{ij}$ trace-free, is any smooth solution of the irrotational-dust momentum constraint $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta$ with $\Var_\Sigma(\theta) > 0$ and $L^2$-orthogonal York decomposition $\sigma_{ij} = \sigma^L_{ij} + \sigma^{\TT}_{ij}$ ($D^j\sigma^{\TT}_{ij} = 0$, $\sigma^L = LW$), then necessarily $\Kcal_\phi < \tfrac{2}{3}$ ($d > 0$) strictly (ruling out smooth solutions whenever $S_{ij} \equiv 0$). Defining the Ricci--Bochner ceiling $B_{\mathrm{RB}} \equiv \tfrac{-\Kcal_\phi}{d}\Var_\Sigma(\theta)$, Buchert's kinematic backreaction satisfies the exact identity
+  \begin{equation}\label{eq:master_identity}
+  \Qcal_\Sigma \;=\; B_{\mathrm{RB}} \;-\; \avg{|\sigma^{\TT}|^2}_\Sigma \;-\; \avg{\bigl|\sigma^L - \tfrac{1}{2d}S\bigr|^2}_\Sigma,
+  \end{equation}
+  and consequently the sharp inequalities
+  \begin{equation}\label{eq:master_bound}
+  \avg{|\sigma^L|^2}_\Sigma \;\ge\; \frac{2}{3}\,\frac{\Var_\Sigma(\theta)}{1 - \tfrac{3}{2}\Kcal_\phi},
+  \qquad
+  \Qcal_\Sigma \;\le\; B_{\mathrm{RB}} \;-\; \avg{|\sigma^{\TT}|^2}_\Sigma \;\le\; B_{\mathrm{RB}}.
+  \end{equation}
+  Equality holds in the TT-subtracted bound $\Qcal_\Sigma \le B_{\mathrm{RB}} - \avg{|\sigma^{\TT}|^2}_\Sigma$ if and only if $\sigma^L_{ij} = \tfrac{1}{2d}S_{ij}$ (for arbitrary $\sigma^{\TT}_{ij}$); equality in the unsubtracted ceiling $\Qcal_\Sigma \le B_{\mathrm{RB}}$ holds if and only if additionally $\sigma^{\TT}_{ij} \equiv 0$. A shear tensor $\sigma^L = \tfrac{1}{2d}S$ automatically lies in $\operatorname{im}(L)$ and solves the momentum constraint iff $D^j S_{ij} = \tfrac{4}{3}d\,D_i\theta$.
+  \item \emph{(Constant-expansion case)} If $\Var_\Sigma(\theta) = 0$, then Eq.~\eqref{eq:Qdef} immediately yields $\Qcal_\Sigma = -\avg{|\sigma|^2}_\Sigma \le 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\Sigma$ is closed and connected and $\int_\Sigma (\theta - \avg{\theta}_\Sigma)\,dV = 0$, standard elliptic theory yields a unique smooth solution $\phi \in C^\infty(\Sigma)$ (up to a constant) of $\Delta_\gamma\phi = \theta - \avg{\theta}_\Sigma$, with $\int_\Sigma (\Delta_\gamma\phi)^2\,dV = V_\Sigma\,\Var_\Sigma(\theta)$. Expanding $|S|^2 = 4|D^2\phi|^2 - \tfrac{4}{3}(\Delta_\gamma\phi)^2$ and integrating the exact curved-space Bochner identity
+\begin{equation}\label{eq:bochner_pt}
+\tfrac{1}{2}\Delta_\gamma |D\phi|^2 \;=\; |D^2\phi|^2 + \langle D\phi, D(\Delta_\gamma\phi)\rangle + \Rcal_{ij} D^i\phi D^j\phi
+\end{equation}
+over closed $\Sigma$ yields $\int_\Sigma |D^2\phi|^2\,dV = \int_\Sigma (\Delta_\gamma\phi)^2\,dV - \int_\Sigma \Rcal_{ij} D^i\phi D^j\phi\,dV$, and hence
+\begin{equation}\label{eq:Snorm}
+0 \;\le\; \int_\Sigma |S|^2\,dV \;=\; \frac{8}{3}V_\Sigma\,\Var_\Sigma(\theta)\,d,
+\end{equation}
+proving part~1 ($d \ge 0$, with $d = 0 \iff S_{ij} \equiv 0$).
+
+For part~2, because $S_{ij} = (L(D\phi))_{ij}$ is $L$-exact and $D^j\sigma^{\TT}_{ij} = 0$, integration by parts gives $\int_\Sigma \sigma^{\TT}_{ij} S^{ij}\,dV = -2\int_\Sigma (D^j\sigma^{\TT}_{ij})D^i\phi\,dV = 0$, while York $L^2$-orthogonality~\cite{York1973} yields $\avg{|\sigma|^2}_\Sigma = \avg{|\sigma^L|^2}_\Sigma + \avg{|\sigma^{\TT}|^2}_\Sigma$. Integrating by parts on closed $\Sigma$ and applying $\sigma^i{}_i = 0$ with $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta$ gives
+\begin{equation}\label{eq:ibp_mom}
+\begin{split}
+\int_\Sigma \sigma^L_{ij} S^{ij}\,dV
+&= 2\int_\Sigma \sigma_{ij} D^i D^j\phi\,dV
+= -2\int_\Sigma (D^j\sigma_{ij}) D^i\phi\,dV \\
+&= -\frac{4}{3}\int_\Sigma (D_i\theta) D^i\phi\,dV
+= \frac{4}{3}V_\Sigma\,\Var_\Sigma(\theta).
+\end{split}
+\end{equation}
+If $S_{ij} \equiv 0$ ($d = 0$), the left-hand side of~\eqref{eq:ibp_mom} vanishes, contradicting $\Var_\Sigma(\theta) > 0$; hence $d > 0$ strictly. Expanding the non-negative orthogonal remainder using~\eqref{eq:Snorm} and~\eqref{eq:ibp_mom} yields
+\[
+\avg{\bigl|\sigma^L - \tfrac{1}{2d}S\bigr|^2}_\Sigma
+\;=\; \avg{|\sigma^L|^2}_\Sigma - \frac{1}{d}\avg{\sigma^L_{ij}S^{ij}}_\Sigma + \frac{1}{4d^2}\avg{|S|^2}_\Sigma
+\;=\; \avg{|\sigma^L|^2}_\Sigma - \frac{2}{3d}\Var_\Sigma(\theta).
+\]
+Rearranging gives $\avg{|\sigma^L|^2}_\Sigma = \tfrac{2}{3d}\Var_\Sigma(\theta) + \avg{|\sigma^L - \tfrac{1}{2d}S|^2}_\Sigma$ (specializing Cheng's almost-Schur estimate~\cite[Theorem~1.7]{Cheng2014} to $A_{ij} = \sigma^L_{ij} + \tfrac{1}{3}\theta\gamma_{ij}$ with exact remainder). Substituting $\avg{|\sigma|^2}_\Sigma = \avg{|\sigma^L|^2}_\Sigma + \avg{|\sigma^{\TT}|^2}_\Sigma$ into~\eqref{eq:Qdef} and noting $\tfrac{2}{3}(1 - d^{-1}) = -\Kcal_\phi / d$ immediately yields~\eqref{eq:master_identity} and~\eqref{eq:master_bound}, together with both equality characterizations. Part~3 is immediate from~\eqref{eq:Qdef}.
+\end{proof}
+
+\subsection*{Non-negative curvature forbids acceleration}
+The first term of~\eqref{eq:master_identity} has the sign of $-\Kcal_\phi$. If the Ricci curvature is non-negative, then $\Kcal_\phi\ge0$ and no term of the identity is positive. The inequality $\Qcal_\Sigma\le0$ alone also follows from Theorem~1.7 of Cheng~\cite{Cheng2014}.
+
+\begin{theorem}[Non-negative Ricci curvature forbids acceleration]\label{thm:nogo}
+On any closed, connected comoving spatial slice $(\Sigma, \gamma_{ij})$ of an irrotational dust spacetime ($\Lambda = 0$) with non-negative spatial Ricci tensor ($\Rcal_{ij} v^i v^j \ge 0$ for all $v \in T\Sigma$) and non-negative mean matter density ($\avg{\rho}_\Sigma \ge 0$):
+\begin{equation}\label{eq:nogo}
+\Qcal_\Sigma \;\le\; -\avg{|\sigma^{\TT}|^2}_\Sigma \;\le\; 0,
+\qquad
+3\frac{\ddot{a}_\Sigma}{a_\Sigma} \;\le\; -4\pi G\avg{\rho}_\Sigma - \avg{|\sigma^{\TT}|^2}_\Sigma \;\le\; 0
+\end{equation}
+at arbitrary density contrast $\delta\rho/\rho$ (including at turnaround instants $H_\Sigma = 0$). Whenever $H_\Sigma \neq 0$, the deceleration parameter satisfies
+\begin{equation}\label{eq:nogo_q}
+q_\Sigma \;\ge\; \tfrac{1}{2}\Omega_m + \frac{\avg{|\sigma^{\TT}|^2}_\Sigma}{3 H_\Sigma^2} \;\ge\; \tfrac{1}{2}\Omega_m,
+\end{equation}
+which is strictly positive whenever $\avg{\rho}_\Sigma > 0$. On flat closed manifolds ($\Rcal_{ij} \equiv 0$, such as flat $\mathbb{T}^3$), $D^j(S_{ij}/2) = \tfrac{2}{3}D_i\theta$ identically, so uniqueness of the longitudinal York component implies $\sigma^L = \tfrac{1}{2}S$ and hence $\Qcal_{\mathbb{T}^3} = -\avg{|\sigma^{\TT}|^2} \le 0$ exactly (extending Buchert--Ehlers~\cite{BuchertEhlers1997} to full nonlinear GR).
+\end{theorem}
+
+\begin{proof}
+Non-negative Ricci curvature implies $\Kcal_\phi \in [0, \tfrac{2}{3})$ when $\Var_\Sigma(\theta) > 0$, so $B_{\mathrm{RB}} \le 0$; when $\Var_\Sigma(\theta) = 0$, Theorem~\ref{thm:master}(3) gives $\Qcal_\Sigma = -\avg{|\sigma|^2}_\Sigma \le -\avg{|\sigma^{\TT}|^2}_\Sigma \le 0$. Substituting into~\eqref{eq:buchert_raych} and~\eqref{eq:qeff} yields~\eqref{eq:nogo} and~\eqref{eq:nogo_q}.
+\end{proof}
+
+\subsection*{The bound is sharp}
+On manifolds of constant curvature the eigenfunctions of the Laplacian give equality, for either sign of the curvature. This also shows that positive backreaction occurs on every compact hyperbolic manifold.
+
+\Needspace{8\baselineskip}
+\begin{theorem}[Sharpness on space forms, and a bound by the spectral gap]\label{thm:saturation}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Equality on space forms)} On any closed, connected Einstein $3$-manifold with $\Rcal_{ij} = 2k\gamma_{ij}$ ($k \in \mathbb{R}$) and any Laplace--Beltrami eigenfunction $\theta - \avg{\theta}_\Sigma$ with $-\Delta_\gamma(\theta - \avg{\theta}_\Sigma) = \lambda(\theta - \avg{\theta}_\Sigma)$ ($\lambda > 0$, $\lambda \neq 3k$), we have $\Kcal_\phi = 2k/\lambda$ and $\sigma_{ij} = \tfrac{1}{2(1 - 3k/\lambda)}S_{ij}$ ($\sigma^{\TT}=0$) solves $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta$ identically, attaining exact equality in~\eqref{eq:master_bound}:
+  \begin{equation}\label{eq:spaceform_exact}
+  \Qcal_\Sigma \;=\; \frac{-2k}{\lambda - 3k}\,\Var_\Sigma(\theta).
+  \end{equation}
+  On the unit round $3$-sphere $S^3$ ($k = +1$, $\lambda_\ell = \ell(\ell+2)$), $\ell = 1$ ($\lambda_1 = 3$, $\Kcal_\phi = \tfrac{2}{3}$) yields $S_{ij} \equiv 0$, producing an exact $L^2$-compatibility (cokernel) obstruction to solving $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta$ for a pure $\ell=1$ expansion mode, whereas every $\ell \ge 2$ gives $\Qcal_{S^3} = -\tfrac{2}{\ell(\ell+2)-3}\Var(\theta) < 0$ (e.g., $\Qcal_{S^3} = -\tfrac{2}{5}\Var(\theta)$ at $\ell=2$). On any compact hyperbolic $3$-manifold $\mathbb{H}^3/\Gamma$ ($k = -1$), every eigenmode yields $\Qcal_{\mathbb{H}^3/\Gamma} = +\tfrac{2}{\lambda+3}\Var(\theta) > 0$ with exact equality.
+  \item \emph{(Bound by the spectral gap)} Under the irrotational-dust momentum constraint $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta$ for trace-free $\sigma_{ij}$ with $\Var_\Sigma(\theta) > 0$, whenever $\Rcal_{ij} \ge -\kappa\gamma_{ij}$ ($\kappa \ge 0$) and $\lambda_1 = \lambda_1(-\Delta_\gamma) > 0$,
+  \begin{equation}\label{eq:spectral_gap}
+  \Qcal_\Sigma \;\le\; \frac{\kappa}{\lambda_1 + \tfrac{3}{2}\kappa}\,\Var_\Sigma(\theta) \;-\; \avg{|\sigma^{\TT}|^2}_\Sigma.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the Ricci sign convention consistent with~\eqref{eq:bochner_pt} (where $(D_j D_i - D_i D_j)V^j = +\Rcal_{ij}V^j$ for any vector field $V$), on an Einstein $3$-manifold $\Rcal_{ij} = 2k\gamma_{ij}$ we compute
+\[
+D^j S_{ij} = 2 D_j D_i D^j\phi - \tfrac{2}{3}D_i(\Delta_\gamma\phi) = 2\bigl(D_i(\Delta_\gamma\phi) + \Rcal_{ij}D^j\phi\bigr) - \tfrac{2}{3}D_i(\Delta_\gamma\phi) = \tfrac{4}{3}D_i(\Delta_\gamma\phi) + 4k D_i\phi.
+\]
+For $\Delta_\gamma\phi = \theta - \avg{\theta}_\Sigma = -\lambda\phi$, we have $D_i\phi = -\lambda^{-1}D_i\theta$, so $D^j S_{ij} = \tfrac{4}{3}(1 - 3k/\lambda)D_i\theta$. Thus whenever $\lambda \neq 3k$, $\sigma_{ij} = \tfrac{1}{2(1 - 3k/\lambda)}S_{ij}$ solves $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta$ identically and achieves exact equality in~\eqref{eq:master_bound} with $\Kcal_\phi = 2k/\lambda$, yielding~\eqref{eq:spaceform_exact}. For part~2, $-\Kcal_\phi \le \kappa \int_\Sigma |D\phi|^2 / \int_\Sigma (\Delta_\gamma\phi)^2 \le \kappa/\lambda_1$ by the Poincar\'e inequality on zero-mean $\phi$, and $x \mapsto x/(1 + \tfrac{3}{2}x)$ is strictly increasing on $x > -\tfrac{2}{3}$.
+\end{proof}
+
+For negative $\Kcal_\phi$ the bound is attained at every value. We take the three-torus with the metric $\operatorname{diag}(e^{2A\sin z},e^{-2A\sin z},1)$, for which $\Rcal_{zz}=-2A^2\cos^2z$ and $\Rcal_{xz}=\Rcal_{yz}=0$. Let $\beta>0$ be the smallest number for which $p''=-\beta\cos^2(z)\,p$ has a solution with $p(0)=p(\pi)=0$ and $p\not\equiv0$. Its odd extension is smooth and $2\pi$-periodic. We choose $\phi$ with $\partial_z\phi=p$ and put $\theta=\avg{\theta}_\Sigma+p'$. Then $\Rcal_{zz}\,p=\tfrac{2A^2}{\beta}\,p''$, and
+\[
+D^jS_{zj}=\tfrac43\,\partial_z\theta+2\Rcal_{zz}\,p=\tfrac43\Bigl(1+\frac{3A^2}{\beta}\Bigr)\partial_z\theta .
+\]
+By Theorem~\ref{thm:master}(2) the shear $S/(2d)$ gives equality, with $\Kcal_\phi=-2A^2/\beta$. Since $A>0$ is arbitrary, every negative value occurs. The mean $\avg{\theta}_\Sigma$ is free, and a large mean makes the density positive.
+
+The sign of the backreaction is not what a Newtonian picture suggests. If the shear were simply the trace-free part $S/2$ of the Hessian of $\phi$, we would have $\Qcal_\Sigma=\Kcal_\phi\Var_\Sigma(\theta)$, which is positive on spheres and negative on hyperbolic manifolds. Vigneron~\cite{Vigneron2022} found this sign in a heuristic Newtonian theory on curved spaces, and cautioned that it had not been derived from general relativity. With the momentum constraint the bound has the opposite sign, because the constraint does not allow the shear $S/2$ where $\Rcal_{ij}D^j\phi\ne0$.
+
+\subsection*{The sign of the mean scalar curvature}
+Acceleration needs negative Ricci curvature somewhere. It does not need negative \emph{mean} scalar curvature. The simplest metrics on the torus that show this are the conformally flat ones. They are also the metrics from which simulations of the full Einstein equations have started, for example in~\cite{Giblin2016,Macpherson2019}. Their mean scalar curvature is never negative. This follows from the standard formula for the total scalar curvature in a conformal class~\cite[Section~1]{BrendleMarques2010}, applied to a flat metric, and we include the one-line proof.
+
+\begin{theorem}[Mean scalar curvature of conformally flat tori]\label{thm:conformal}
+For every smooth conformally flat metric $\gamma_{ij} = \psi^4\delta_{ij}$ ($\psi > 0$) on the $3$-torus $\mathbb{T}^3$,
+\begin{equation}\label{eq:conformal_R}
+\int_{\mathbb{T}^3} \Rcal\,\sqrt{\gamma}\,d^3x \;=\; 8\int_{\mathbb{T}^3} |\nabla_0\psi|^2\,d^3x \;\ge\; 0,
+\end{equation}
+with equality if and only if $\psi$ is constant. Hence $\avg{\Rcal}_{\mathbb{T}^3} \ge 0$ (strictly positive for non-constant $\psi$, so $\Omega_{\Rcal} \le 0$ whenever $H_{\mathbb{T}^3} \neq 0$) unconditionally at arbitrary conformal contrast $\psi_{\max}/\psi_{\min}$.
+\end{theorem}
+
+\begin{proof}
+In three dimensions, $\Rcal = -8\psi^{-5}\Delta_0\psi$ and $\sqrt{\gamma} = \psi^6$, so integrating by parts on periodic $\mathbb{T}^3$ gives $\int_{\mathbb{T}^3}\Rcal\sqrt{\gamma}\,d^3x = -8\int_{\mathbb{T}^3}\psi\Delta_0\psi\,d^3x = 8\int_{\mathbb{T}^3}|\nabla_0\psi|^2\,d^3x \ge 0$.
+\end{proof}
+\begin{remark}\label{rem:schoenyau}
+Since $\int_{\mathbb{T}^3}\Rcal\,\psi^5\,d^3x=-8\int_{\mathbb{T}^3}\Delta_0\psi\,d^3x=0$, every conformally flat $3$-torus that is not flat has regions of negative scalar curvature, although $\avg{\Rcal}_{\mathbb{T}^3}>0$. For general metrics on $\mathbb{T}^3$, Schoen and Yau~\cite{SchoenYau1979} proved that $\Rcal\ge0$ everywhere is possible only if the metric is flat. Moreover, every coordinate-constant vector field $W^i = c^i$ is an exact conformal Killing vector of $\gamma_{ij} = \psi^4\delta_{ij}$ on $\mathbb{T}^3$, imposing the exact three-component momentum-constraint integrability condition $\int_{\mathbb{T}^3}\psi^6(\tfrac{2}{3}\partial_i\theta - 8\pi G j_i)\,d^3x = 0$.
+\end{remark}
+
+\subsection*{Negative curvature allows acceleration}
+The first part of the next theorem restates the bound as a threshold for $\Kcal_\phi$. The second part gives data that pass it, and we explain first how they are built.
+
+We want strong negative curvature in the direction in which the expansion varies, and formulas that can be integrated by hand. We therefore stretch two directions of the torus reciprocally, by the factors $e^{\pm2\sin z}$ in length, and let the expansion depend on the third coordinate $z$ only. The volume element is then constant. The gradient $D\phi$ points in the direction of $z$, and the only Ricci component that enters $\Kcal_\phi$ is $\Rcal_{zz}=-8\cos^2 z\le0$. The momentum constraint becomes one ordinary differential equation. We can choose a trigonometric polynomial for the shear and read off the expansion. Adding a constant to $\theta$ changes neither the variance nor the shear, but it raises the density. It also raises the threshold for acceleration, so the constant has to be large enough for $\rho>0$ but not much larger. Expansion rates with a narrow high peak do best, as Figure~\ref{fig:sol_phase} will show. Smooth data with positive density have a local development by the Einstein--dust equations, unique up to isometry~\cite[Corollary~2.2]{ChoquetFriedrich2006}.
+
+\begin{theorem}[A necessary condition for acceleration, and an explicit example]\label{thm:accel}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Necessary condition)} In any closed, connected irrotational dust spacetime with $\Lambda = 0$ and $\avg{\rho}_\Sigma > 0$, global spatial-volume acceleration ($\ddot{a}_\Sigma > 0$) requires $\Var_\Sigma(\theta) > 0$, $\Kcal_\phi < 0$, $\tfrac{2}{3}\Var_\Sigma(\theta) > M \equiv 4\pi G\avg{\rho}_\Sigma + \avg{|\sigma^{\TT}|^2}_\Sigma$, and
+  \begin{equation}\label{eq:accel_thresh}
+  \frac{-\Kcal_\phi}{1 - \tfrac{3}{2}\Kcal_\phi}\,\Var_\Sigma(\theta) \;>\; M \qquad \Longleftrightarrow \qquad -\Kcal_\phi \;>\; \frac{M}{\Var_\Sigma(\theta) - \tfrac{3}{2}M}.
+  \end{equation}
+  \item \emph{(An explicit example with positive density on a Sol-type $3$-torus)} On $\mathbb{T}^3 = [0, 2\pi)^3$ with smooth Sol-type metric $\gamma = \operatorname{diag}(e^{4\sin z}, e^{-4\sin z}, 1)$ ($\sqrt{\gamma} \equiv 1$, $\Rcal = -8\cos^2 z \le 0$), let $x = \cos z$, $\mu(z) = -20\sin z - 8\sin 2z$, and define the trace-free diagonal shear $\sigma^i{}_j = \operatorname{diag}(s_1, s_2, s_3)$ with $s_3 = -\mu'/3$, $u = -x\mu$, $s_{1,2} = -s_3/2 \pm u$, and expansion $\theta(z) = 20 + 10x + 16x^2 + 40x^3 + 24x^4$. Then $(\gamma, \theta, \sigma)$ solves the dust momentum constraint $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta$, and $\rho(z) > 0$ for every $z \in [0, 2\pi)$, with $\min_z 16\pi G\rho \approx 33.74$. Moreover $\Kcal_\phi = -151561/75924 \approx -1.9962$ and $\Qcal_\Sigma / B_{\mathrm{RB}} \approx 97.98\%$. In the dust development of these data with $\Lambda=0$ the volume accelerates, by $q_\Sigma = \tfrac{1}{2}\Omega_m + 2\Omega_{\Qcal}$ and
+  \begin{equation}\label{eq:analytic_witness}
+  \begin{gathered}
+  \avg{\theta}_\Sigma = 37,\qquad
+  \avg{\Rcal}_\Sigma = -4,\qquad
+  16\pi G\avg{\rho}_\Sigma = 1425,\qquad
+  \Qcal_\Sigma = \frac{1549}{3},\\
+  q_\Sigma = -\frac{1921}{5476} \approx -0.3508,\qquad
+  \Omega_\Rcal = \frac{6}{1369} \approx 0.00438.
+  \end{gathered}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~1 follows directly from Eq.~\eqref{eq:buchert_raych} and Theorem~\ref{thm:master}. For part~2, writing $\alpha(z) = 2\sin z$, the only non-trivial momentum constraint component is $s_3' - 2\alpha' u = \tfrac{2}{3}\theta'$, which holds identically upon differentiation ($s_3' - 4x(-x\mu) = \tfrac{2}{3}(-10\sin z - 32x\sin z - 120x^2\sin z - 96x^3\sin z) = \tfrac{2}{3}\theta'$). The positivity of $\rho$ and the averages in~\eqref{eq:analytic_witness} are computed in Appendix~\ref{app:proofs}.
+\end{proof}
+
+On conformally flat tori we can say exactly how far the backreaction can exceed the threshold. The extreme data consist of two slabs. The first slab holds almost all of the volume. The second holds a share of about $1/n$ and expands $n+1$ times as fast, so that it contributes about $n$ to the variance, in units of the squared expansion rate of the first slab. Most of the shear that the momentum constraint requires sits between the slabs, where the share of the volume is only about $1/n^2$.
+
+\begin{corollary}[Supremum on conformally flat tori]\label{cor:conformal_sup}
+Over all smooth irrotational-dust initial data sets with $\rho > 0$ on conformally flat $3$-tori $\gamma_{ij} = \psi^4\delta_{ij}$,
+\begin{equation}\label{eq:conformal_sup4}
+\sup \frac{\Qcal_{\mathbb{T}^3}}{4\pi G\avg{\rho}_{\mathbb{T}^3}} \;=\; 4.
+\end{equation}
+\end{corollary}
+
+The upper bound comes from the sign of the mean scalar curvature in Theorem~\ref{thm:conformal}. The acceleration comes from negative Ricci curvature near the slabs, where the conformal factor changes rapidly.
+
+\begin{proof}
+By the averaged Hamiltonian constraint and Theorem~\ref{thm:conformal} ($\avg{\Rcal}_{\mathbb{T}^3} \ge 0$), $16\pi G\avg{\rho}_{\mathbb{T}^3} = \avg{\Rcal}_{\mathbb{T}^3} + \tfrac{2}{3}\avg{\theta}^2 + \Qcal_{\mathbb{T}^3} \ge \Qcal_{\mathbb{T}^3}$, giving $\Qcal_{\mathbb{T}^3}/(4\pi G\avg{\rho}_{\mathbb{T}^3}) \le 4$ whenever $\Qcal_{\mathbb{T}^3} > 0$. To prove sharpness, pick smooth non-negative periodic bump functions $b_0(x), b_1(x)$ on $\mathbb{T}^1$ with disjoint supports and unit coordinate averages, and a smooth function $0 \le f(x) \le 1$ equal to $0$ near $\operatorname{supp}(b_0)$ and $1$ near $\operatorname{supp}(b_1)$. For integer $n \ge 1$, set $w(x) = 1 + n^2 b_0(x) + n b_1(x)$, $\gamma = w^{2/3}\delta$ (so $\psi = w^{1/6}$ and $\sqrt{\gamma} = w$), $\theta = T(1 + nf)$, and diagonal mixed shear $\sigma^i{}_j = \operatorname{diag}(s, -s/2, -s/2)$ with $s = \tfrac{2Tnf}{3w}$. Because $w = 1$ wherever $f' \neq 0$, the sole non-trivial momentum constraint holds identically: $D_j\sigma^j{}_x = (ws)'/w = \tfrac{2}{3}Tnf'/w = \tfrac{2}{3}\theta'$. Since $w \ge 1$, $16\pi G\rho = \Rcal + \tfrac{2}{3}T^2[(1+nf)^2 - n^2 f^2/w^2] \ge \Rcal + \tfrac{2}{3}T^2 > 0$ everywhere upon choosing $T^2 > 2\|\Rcal\|_\infty$ (with $\theta > 0$ everywhere and $\avg{\Rcal}/T^2 < \tfrac{1}{2}$). Direct coordinate averaging gives $\avg{f^k}_{\mathbb{T}^3} = (n + \avg{f^k}_0)/(1 + n + n^2)$ ($k=1,2$), hence $\avg{\theta}/T \to 2$, $\Var(\theta)/T^2 = n + O(1)$, and $\avg{|\sigma|^2}/T^2 \le \tfrac{2}{3}$, so $\Qcal_{\mathbb{T}^3}/T^2 = \tfrac{2}{3}n + O(1)$ and $\Qcal_{\mathbb{T}^3}/(4\pi G\avg{\rho}_{\mathbb{T}^3}) = 4\Qcal_{\mathbb{T}^3}/(\avg{\Rcal} + \tfrac{2}{3}\avg{\theta}^2 + \Qcal_{\mathbb{T}^3}) \to 4$ as $n \to \infty$.
+\end{proof}
+
+The value $4$ itself is not attained. It would require $\avg{\Rcal}_{\mathbb{T}^3}=0$, so the metric would be flat by Theorem~\ref{thm:conformal}, and then $\Qcal_{\mathbb{T}^3}\le0$ by Theorem~\ref{thm:nogo}.
+
+The data in the preceding proof are far from homogeneous. The next proposition collects two facts for later use. The first concerns the opposite case of weak potentials. The second says what Buchert's integrability condition implies for a long acceleration, and we use it in Section~\ref{sec:evolution}.
+
+\begin{proposition}[Weak potentials, and the drift of the curvature]\label{prop:weakfield}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Weak potentials)} On a conformally perturbed $3$-torus $\gamma_{ij} = a^2(1 - 2\Phi)\delta_{ij}$ ($|\Phi| \ll 1$) of linear size $D$ whose potential varies on spatial scale $\ell$ (so $\|\Rcal_{\mathrm{op}}\|_{L^\infty} \lesssim |\Phi|/\ell^2$ while $\lambda_1(-\Delta_\gamma) \sim D^{-2}$), the Poincar\'e inequality in the proof of Theorem~\ref{thm:saturation}(2), applied to both signs, gives $|\Kcal_\phi| \le \|\Rcal_{\mathrm{op}}\|_{L^\infty}/\lambda_1(-\Delta_\gamma) \lesssim |\Phi|(D/\ell)^2$ for any smooth non-constant expansion field $\theta$ ($\Var_\Sigma(\theta) > 0$, reducing to $|\Kcal_\phi| = O(|\Phi|)$ on single-scale configurations $D \sim \ell$). For a growing-mode expansion potential $\phi \propto \Phi$, leading-order expansion $\Rcal_{ij} = \partial_i\partial_j\Phi + (\Delta_0\Phi)\delta_{ij} + O(\Phi^2)$ and integration by parts give
+  \begin{equation}\label{eq:weakfield_K}
+  \Kcal_\phi \;=\; \frac{\tfrac{1}{2}\int_{\mathbb{T}^3}|\nabla_0\Phi|^2(\Delta_0\Phi)\,d^3x}{\int_{\mathbb{T}^3}(\Delta_0\Phi)^2\,d^3x} + O(\Phi^2) \;=\; O(|\Phi|).
+  \end{equation}
+  When $\Phi$ possesses a sign-reversal translation anti-symmetry $\Phi(\mathbf{x} + \mathbf{a}) = -\Phi(\mathbf{x})$ \emph{and} the expansion potential follows the growing-mode proportionality $\phi \propto \Phi$, the leading cubic integral $\int_{\mathbb{T}^3}|\nabla_0\Phi|^2(\Delta_0\Phi)\,d^3x$ vanishes identically (and likewise vanishes in ensemble expectation for centered Gaussian random fields, though not for generic single realizations or arbitrary unrelated $\phi$), yielding asymptotic quadratic scaling $\Kcal_\phi = O(|\Phi|^2)$.
+  \item \emph{(Drift of the curvature)} While transient acceleration ($\Qcal_\Sigma > 4\pi G\avg{\rho}_\Sigma \propto a_\Sigma^{-3}$) can occur even when $a_\Sigma^6\Qcal_\Sigma$ is constant or slowly decaying (in which case $\Qcal_\Sigma \sim a_\Sigma^{-6}$ dilutes faster than matter and self-quenches), Buchert's integrability identity~\eqref{eq:buchert_integ} implies that any epoch resisting $a_\Sigma^{-6}$ dilution so that $\partial_t(a_\Sigma^6\Qcal_\Sigma) > 0$ necessarily exhibits negative curvature drift $\partial_t(a_\Sigma^2\avg{\Rcal}_\Sigma) = -a_\Sigma^{-4}\partial_t(a_\Sigma^6\Qcal_\Sigma) < 0$. If sustained long enough for the integrated negative drift to exceed the initial value of $a_\Sigma^2\avg{\Rcal}_\Sigma$, the slice must cross into $\avg{\Rcal}_\Sigma < 0$ and leave the conformally flat $3$-torus class (Theorem~\ref{thm:conformal}).
+\end{enumerate}
+\end{proposition}
+
+The bound on $|\Kcal_\phi|$ alone does not exclude acceleration. By Theorem~\ref{thm:accel}(1) one also has to control the ratio of $\Var_\Sigma(\theta)$ to $4\pi G\avg{\rho}_\Sigma$.
+
+\subsection{Bounded regions}\label{sec:subdomain}
+
+Observations average over regions, not over all of space. In a region the integrations by parts leave boundary terms, and Reilly's formula takes the place of Bochner's. For the Ricci tensor, Ho~\cite{Ho2014} proved an almost-Schur inequality on manifolds with totally geodesic boundary.
+
+\begin{theorem}[Bounded regions]\label{thm:reilly}
+Let $(\Dcal, \gamma_{ij})$ be a compact, connected smooth $3$-manifold with smooth boundary $\partial\Dcal$, outward unit normal $\nu^i$, and second fundamental form $h_{ab} = \langle D_{e_a}\nu, e_b\rangle$ (positive for convex spheres). Assume $(\theta, \sigma_{ij})$, with $\sigma_{ij}$ trace-free, satisfies the irrotational-dust momentum constraint $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta$ on $\Dcal$ with $\Var_\Dcal(\theta) > 0$. Let $\phi$ solve the Neumann Poisson problem $\Delta_\gamma\phi = \theta - \avg{\theta}_\Dcal$ in $\Dcal$ with $\partial_\nu\phi = 0$ on $\partial\Dcal$, and define
+\[
+\Kcal_\phi^\Dcal \equiv \frac{\avg{\Rcal_{ij}D^i\phi D^j\phi}_\Dcal}{\Var_\Dcal(\theta)},
+\qquad
+\Hcal_\phi^{\partial\Dcal} \equiv \frac{\int_{\partial\Dcal} h(\nabla^{\partial}\phi, \nabla^{\partial}\phi)\,dA}{V_\Dcal\,\Var_\Dcal(\theta)},
+\qquad
+B_\sigma \equiv \frac{1}{V_\Dcal}\int_{\partial\Dcal}\sigma_{ij}\nu^j D^i\phi\,dA.
+\]
+Then $\Kcal_\phi^\Dcal + \Hcal_\phi^{\partial\Dcal} \le \tfrac{2}{3}$ always (with equality iff $S_{ij} \equiv 0$ on $\Dcal$, which forces $B_\sigma = -\tfrac{2}{3}\Var_\Dcal(\theta)$), and whenever $\Kcal_\phi^\Dcal + \Hcal_\phi^{\partial\Dcal} < \tfrac{2}{3}$,
+\begin{equation}\label{eq:reilly_bound}
+\Qcal_\Dcal \;\le\; \frac{2}{3}\left[1 - \frac{\bigl(1 + \tfrac{3 B_\sigma}{2\,\Var_\Dcal(\theta)}\bigr)^2}{1 - \tfrac{3}{2}\bigl(\Kcal_\phi^\Dcal + \Hcal_\phi^{\partial\Dcal}\bigr)}\right]\Var_\Dcal(\theta).
+\end{equation}
+In particular, on every spherically symmetric dust ball $B_R$ in flat space ($\Rcal_{ij}=0$, $\nabla^{\partial}\phi = 0$ on $\partial B_R$), $\Kcal_\phi = \Hcal_\phi = B_\sigma = 0$ and $\Qcal_{B_R} \le 0$ (vanishing identically for regular radial flow, where any divergence-free radial trace-free remainder vanishes by regularity at the origin). Positive regional backreaction $\Qcal_\Dcal > 0$ on a flat or positively curved slice requires either negative tangential boundary shear flux ($B_\sigma < 0$) or boundary concavity ($\Hcal_\phi^{\partial\Dcal} < 0$); regional volumetric acceleration additionally requires $\Qcal_\Dcal > 4\pi G\avg{\rho}_\Dcal$.
+\end{theorem}
+
+The proof follows that of Theorem~\ref{thm:master}, keeping the boundary terms. We give it in Appendix~\ref{app:proofs}.
+
+The word \emph{closed} in Theorem~\ref{thm:nogo} cannot be dropped. Take a spherically symmetric dust model with flat slices in which an outer zone is five times as old as an inner zone, and each zone is homogeneous. Two balls of equal volume, one in each zone, joined by a thin tube, form a region with $\Qcal_\Dcal>4\pi G\avg{\rho}_\Dcal$, although $\Rcal_{ij}=0$.
+
+\begin{remark}[Rectangular boxes]\label{rem:orthotope}
+On a flat Euclidean rectangular box $\Dcal = [0,\pi]^3 \subset \mathbb{T}^3$ (as tested in Section~\ref{sec:elliptic}), the Neumann Laplace eigenfunctions $\cos(m_1 x)\cos(m_2 y)\cos(m_3 z)$ form a complete orthogonal basis of $H^2_{\mathrm{Neu}}(\Dcal)$ whose mixed tangential-normal derivatives vanish identically on every face. Direct facewise integration by parts on finite cosine sums yields $\int_\Dcal (\partial_i\partial_j\phi)^2\,dV =\allowbreak \int_\Dcal (\partial_i^2\phi)(\partial_j^2\phi)\,dV$, and hence $\int_\Dcal |D^2\phi|^2\,dV = \int_\Dcal (\Delta\phi)^2\,dV$ with zero edge or corner terms for every $\phi \in H^2_{\mathrm{Neu}}(\Dcal)$ by $H^2$-density. Thus Theorem~\ref{thm:reilly} holds strictly on $\Dcal = [0,\pi]^3$ with $\Hcal_\phi^{\partial\Dcal} = 0$.
+\end{remark}
+
+\subsection{Slices with momentum density}\label{sec:fluid}
+
+So far the slices have been orthogonal to the dust. In simulations and in perturbation theory one often uses other slices, through which matter moves with a momentum density $j_i$. The bound still holds there, with one more number that measures the alignment of $j_i$ with $D\phi$.
+
+\begin{theorem}[Slices with momentum density]\label{thm:fluid}
+On any closed, connected spacelike hypersurface $(\Sigma, \gamma_{ij})$ of an arbitrary $(3+1)$ spacetime obeying the exact momentum constraint $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta - 8\pi G j_i$ for trace-free $\sigma_{ij}$ with $\Var_\Sigma(\theta) > 0$ and $\Kcal_\phi < \tfrac{2}{3}$, defining $\Jcal_\phi \equiv 12\pi G\avg{j_i D^i\phi}_\Sigma / \Var_\Sigma(\theta)$ and $B_{\mathrm{fluid}} \equiv \tfrac{2}{3}\bigl[1 - (1+\Jcal_\phi)^2/\allowbreak(1-\tfrac{3}{2}\Kcal_\phi)\bigr]\Var_\Sigma(\theta)$,
+\begin{equation}\label{eq:fluid_bound}
+\Qcal_\Sigma^{\mathrm{hyp}} \;\equiv\; \tfrac{2}{3}\Var_\Sigma(\theta) - \avg{|\sigma|^2}_\Sigma \;\le\; B_{\mathrm{fluid}} \;-\; \avg{|\sigma^{\TT}|^2}_\Sigma.
+\end{equation}
+On any such slice with $\Rcal_{ij} \ge 0$, $\Qcal_\Sigma^{\mathrm{hyp}} > 0$ requires $\Jcal_\phi < 0$ satisfying $(1+\Jcal_\phi)^2 < 1 - \tfrac{3}{2}\Kcal_\phi$.
+\end{theorem}
+
+\begin{proof}
+Repeating the integration by parts~\eqref{eq:ibp_mom} with $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta - 8\pi G j_i$ gives $\int_\Sigma \sigma^L_{ij}S^{ij}\,dV = \tfrac{4}{3}V_\Sigma\Var_\Sigma(\theta)(1 + \Jcal_\phi)$. Applying Cauchy--Schwarz against~\eqref{eq:Snorm} and York orthogonality yields~\eqref{eq:fluid_bound}.
+\end{proof}
+\begin{remark}[Tilted fluids, and the case $d=0$]\label{rem:tilted}
+Theorem~\ref{thm:fluid} bounds the exact geometric hypersurface functional $\Qcal_\Sigma^{\mathrm{hyp}}$ of the hypersurface-orthogonal normal congruence $n^\mu$ (which is vorticity-free) on arbitrary closed spacelike hypersurfaces satisfying $d = 1 - \tfrac{3}{2}\Kcal_\phi > 0$. Unlike irrotational dust, sourced data admit the degenerate boundary $d = 0$ ($S_{ij} \equiv 0$), where compatibility forces $\Jcal_\phi = -1$ (for instance, on the unit round $3$-sphere with a pure $\ell=1$ mode, $\sigma_{ij} \equiv 0$, and $j_i = D_i\theta / (12\pi G)$, giving $\Qcal_\Sigma^{\mathrm{hyp}} = \tfrac{2}{3}\Var_\Sigma(\theta) > 0$). For non-dust matter or non-unit lapse, the dust acceleration equation~\eqref{eq:buchert_raych} no longer applies directly: pressure, lapse gradients, and, in tilted fluid foliations~\cite{BuchertMourierRoy2020}, tilt and fluid-vorticity terms ($\omega_{ij}$) enter outside $\Qcal_\Sigma^{\mathrm{hyp}}$.
+\end{remark}
+
+\section{Numerical tests of the bounds}\label{sec:elliptic}
+
+We solve the constraint equations on curved three-dimensional slices and compare the result with the bounds of Section~\ref{sec:theorems}. No perturbative approximation is made. The slices are periodic tori with up to $64^3$ grid points, unit spheres, and flat boxes inside a torus, and all computations use double precision. Table~\ref{tab:elliptic} in Appendix~\ref{app:atlas} lists the cases, and the same appendix describes the solver, the test metrics and the residuals. In no case is a bound violated beyond rounding error, which is $5.6\times10^{-17}$ on the flat torus.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig_cases_and_weak.pdf}
+\caption{(a)~Computed slices and the bound of Theorem~\ref{thm:master}. The red region is excluded. The Sol-type tori reach $94.0$ to $99.8\%$ of the bound, and the explicit data of Theorem~\ref{thm:accel}(2) reach $98.0\%$. (b)~Weak potentials $\Phi=\varepsilon F$ that change sign under a translation. The alignment $\Kcal_\phi$ decreases like $3.69\,\varepsilon^2$, faster than the linear rate that Proposition~\ref{prop:weakfield} allows in general.}
+\label{fig:sat_weak}
+\end{figure}
+
+\smallskip
+\noindent\emph{Spheres and hyperbolic manifolds.} On the unit sphere, quadrature reproduces the equality of Theorem~\ref{thm:saturation} for $\ell=2,3,4,5$ and the obstruction at $\ell=1$. For compact hyperbolic manifolds we evaluate the exact formula~\eqref{eq:spaceform_exact} at representative eigenvalues.
+
+\smallskip
+\noindent\emph{Conformally flat tori.} The mean scalar curvature agrees with Theorem~\ref{thm:conformal} to rounding error, even when the metric varies by a factor of $1500$. The two void-type slices that we computed decelerate, with $q_\Sigma=0.5001$ and $0.5051$. Corollary~\ref{cor:conformal_sup} shows that other conformally flat slices accelerate, but they need extreme conformal factors. For the slabs in its proof, with smooth bump functions, the ratio $\Qcal/(4\pi G\avg{\rho})$ is $1.975$, $3.299$ and $3.844$ for $n=5$, $20$ and $100$.
+
+\smallskip
+\noindent\emph{Weak potentials.} For $\Phi=\varepsilon F$ with $\varepsilon$ between $10^{-5}$ and $5\times10^{-2}$ and a function $F$ that changes sign under a translation, $\Kcal_\phi$ decreases quadratically, $\Kcal_\phi\approx3.69\,\varepsilon^2$ (Figure~\ref{fig:sat_weak}(b)). At $\varepsilon=10^{-5}$, about the size of cosmological potentials, it is $3.69\times10^{-10}$.
+
+\smallskip
+\noindent\emph{Tori without symmetry.} For metrics that depend on all three coordinates and are not diagonal, $\Qcal_\Sigma$ and its bound do not change in twelve digits when the grid is refined from $32^3$ to $64^3$. Adding a divergence-free trace-free shear lowers $\Qcal_\Sigma$ by its mean square to rounding error, as~\eqref{eq:master_identity} predicts.
+
+\smallskip
+\noindent\emph{A family of accelerating tori.} We take the metrics $\gamma=\operatorname{diag}(e^{2A\sin z},e^{-2A\sin z},1)$ with an expansion rate proportional to $e^{s\cos z}$ up to a constant. Figure~\ref{fig:sol_phase} shows the deceleration for $30$ pairs $(A,s)$. Nine of them accelerate. The strongest acceleration on the grid is $q_\Sigma=-0.485$ at $(A,s)=(2.2,3.0)$, where $\Omega_\Rcal$ is only $0.0010$. Such a small value does not mean that the slice is almost homogeneous. The number $\Kcal_\phi=-2.35$ is not small, and $\Omega_\Rcal$ is small only because it is divided by a large $H_\Sigma^2$. For these $30$ slices the positivity of the density was checked at $4096$ points. For the explicit data of Theorem~\ref{thm:accel}(2) it is proved.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig_sol_family.pdf}
+\caption{Sol-type tori with $\Lambda=0$ and positive density. (a)~Deceleration parameter over the $30$ computed pairs $(A,s)$, interpolated between them. The volume accelerates above the black curve. The star marks the data of Runs~1 and~2 in Appendix~\ref{app:evolution}, whose expansion rate has the factor $10$ in place of $12$. (b)~The same slices against the curvature fraction $\Omega_\Rcal=-\avg{\Rcal}/(6H_\Sigma^2)$. The colors show how much of the bound of Theorem~\ref{thm:master} is reached.}
+\label{fig:sol_phase}
+\end{figure}
+
+\smallskip
+\noindent\emph{Momentum density and bounded regions.} On a flat torus with a suitable momentum density the bound of Theorem~\ref{thm:fluid} is attained, and on a curved torus a momentum density of either sign moves $\Qcal^{\mathrm{hyp}}_\Sigma$ up or down as the theorem predicts (Figure~\ref{fig:fluid_reilly}(a)). For Theorem~\ref{thm:reilly} we look at the box $[0,\pi]^3$ inside a flat torus. The backreaction of the whole torus vanishes to rounding error. The box has $\Qcal_\Dcal=+0.0328>0$, which is possible only because the shear flux through its boundary is negative, $B_\sigma=-0.0431$. The bound of the theorem is $+0.0821$ (Figure~\ref{fig:fluid_reilly}(b)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig_flux_and_box.pdf}
+\caption{(a)~Theorem~\ref{thm:fluid}: backreaction against the alignment $\Jcal_\phi$ of the momentum density with $D\phi$, on a flat and on a curved torus. (b)~Theorem~\ref{thm:reilly}: a box inside a flat torus has positive backreaction because shear flows through its boundary.}
+\label{fig:fluid_reilly}
+\end{figure}
+
+\section{How long the acceleration lasts}\label{sec:evolution}
+
+Theorem~\ref{thm:accel} concerns one instant. To see what happens afterwards we evolve the data by the Einstein--dust equations in comoving synchronous coordinates,
+\begin{equation}\label{eq:adm_dust}
+\partial_t \gamma_{ij} = 2\Theta_{ij},
+\qquad
+\partial_t \Theta_{ij} = -\Rcal_{ij} - \theta\Theta_{ij} + 2\Theta_{ik}\Theta^k{}_j + 4\pi G\rho\gamma_{ij},
+\qquad
+\rho(t, \mathbf{x}) = \rho_0(\mathbf{x})\sqrt{\frac{\det\gamma(0,\mathbf{x})}{\det\gamma(t,\mathbf{x})}},
+\end{equation}
+where $\Theta_{ij} = -K_{ij} = \tfrac{1}{3}\theta\gamma_{ij} + \sigma_{ij}$. We made seven runs on tori with up to $64^3$ grid points. Table~\ref{tab:evolution} in Appendix~\ref{app:evolution} lists them, together with the constraint residuals and the convergence tests. No run develops a singularity or a detected shell crossing before it ends, and the bound of Theorem~\ref{thm:master} holds at all $102$ stored times.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_evolution.pdf}
+\caption{Evolution by the full Einstein--dust equations with $\Lambda=0$. The horizontal axis is the scale factor, which grows with time. (a)~Deceleration parameter. In the green region the volume accelerates. The two control runs start from the same metric, the same expansion rate and the same longitudinal shear, and differ only by an added transverse-traceless (TT) shear. (b)~The explicit data of Theorem~\ref{thm:accel}(2). The volume accelerates while the backreaction $\Qcal_\Sigma$ is larger than $4\pi G\avg{\rho}_\Sigma$. The dashed curve is the bound $B_{\mathrm{RB}}-\avg{|\sigma^{\TT}|^2}_\Sigma$ of Theorem~\ref{thm:master}.}
+\label{fig:evolution}
+\end{figure}
+
+\smallskip
+\noindent\emph{The acceleration is transient.} The explicit data of Theorem~\ref{thm:accel}(2) start at $q_\Sigma=-0.351$ and stop accelerating at $a_\Sigma=1.132$. Up to then the volume has grown by $45\%$, which is $0.124$ $e$-folds of the scale factor (Figure~\ref{fig:evolution}(a)). A second Sol-type example starts at $q_\Sigma=-0.079$ and stops at $a_\Sigma=1.037$.
+
+\smallskip
+\noindent\emph{When it stops.} The end of the acceleration can be read off the initial data. By~\eqref{eq:buchert_integ}, $a_\Sigma^6\Qcal_\Sigma$ changes only as far as $a_\Sigma^2\avg{\Rcal}_\Sigma$ drifts, while $a_\Sigma^3\avg{\rho}_\Sigma$ is constant because mass is conserved. If the drift is negligible, then $\Qcal_\Sigma$ falls like $a_\Sigma^{-6}$ and the mean density like $a_\Sigma^{-3}$. The two sides of the condition $\Qcal_\Sigma=4\pi G\avg{\rho}_\Sigma$ then meet (Figure~\ref{fig:evolution}(b)) when the volume has grown by the factor
+\begin{equation}\label{eq:end_ratio}
+X_0=\frac{\Qcal_\Sigma}{4\pi G\avg{\rho}_\Sigma}\bigg|_{t=0}.
+\end{equation}
+For the explicit data $X_0=1.4494$, and in the computation the volume has grown by the factor $1.4498$ when the acceleration ends. For the second example the two numbers are $1.1149$ and $1.1152$. The drift is small in these runs. It has the sign that Proposition~\ref{prop:weakfield}(2) requires, and it prolongs the acceleration slightly.
+
+\smallskip
+\noindent\emph{The bound stays nearly sharp.} In these two runs $\Qcal_\Sigma$ remains between $96.5\%$ and $99.0\%$ of its bound (Figure~\ref{fig:evolution}(b)). The evolution creates TT shear, which was zero at the start. Its mean square reaches $3.98$ for the explicit data, where $\Qcal_\Sigma$ falls from $516$ to $28$.
+
+\smallskip
+\noindent\emph{TT shear alone can remove the acceleration.} Two runs start from the same metric, the same expansion rate and the same longitudinal shear. The first has no TT shear. It starts at $q_\Sigma=-0.102$ and accelerates until its volume has grown by $14.8\%$. In the second we add a constant TT shear with $|\sigma^{\TT}|^2=162$, for which the density is still positive everywhere. This run starts at $q_\Sigma=+0.087$ and never accelerates.
+
+\smallskip
+\noindent\emph{Web-like data decelerate.} Two runs start from data that vary in all three directions, one conformally flat and one with a metric that is not diagonal. In both of them TT shear appears, and $q_\Sigma$ stays above $0.5$ throughout.
+
+\section{Discussion}\label{sec:discussion}
+
+For closed slices of irrotational dust without a cosmological constant, the Ricci curvature decides whether structure can make the scale factor accelerate. If it is non-negative, structure cannot do so, whatever the density contrast. Acceleration needs it to be negative, on average, along $D\phi$, and the identity~\eqref{eq:master_identity} says how large the backreaction then is. For weak potentials that vary on a single scale the alignment $\Kcal_\phi$ is small, and so is any positive backreaction in units of the variance (Proposition~\ref{prop:weakfield}). For strong inhomogeneity, positive density and acceleration are compatible (Theorem~\ref{thm:accel}).
+
+Some limits of these results should be kept in mind.
+\begin{enumerate}[label=(\roman*)]
+\item Theorems~\ref{thm:master} to~\ref{thm:accel} concern comoving slices of irrotational dust before shells of dust cross. Theorem~\ref{thm:fluid} allows any momentum density on closed spacelike hypersurfaces with $d>0$, but it bounds only the hypersurface functional $\Qcal^{\mathrm{hyp}}_\Sigma$. Pressure, gradients of the lapse, and the tilt and vorticity of a fluid enter the acceleration through further terms (Remark~\ref{rem:tilted}).
+\item We bound the acceleration of the volume of space at one time. Observed distances and redshifts depend in addition on the shear and the Weyl focusing of light rays. Ishibashi and Wald~\cite{IshibashiWald2006} give examples in which a scale factor defined by volume accelerates without any observable consequence.
+\item The tensor $\sigma^{\TT}$ is a projection on one slice. It contains gravitational radiation and also anisotropic modes that do not radiate~\cite{Ota2022}, and we make no claim about which of them causes the effects of Section~\ref{sec:evolution}.
+\item The accelerating data do not resemble our universe. They are far from the nearly smooth early universe, and they are large: the period of the torus in Theorem~\ref{thm:accel}(2) is about $77$ Hubble lengths. In the examples of~\cite{Kai2007}, too, the inhomogeneities must be comparable to the horizon. In our runs the acceleration lasts for $0.036$ to $0.124$ $e$-folds.
+\end{enumerate}
+
+\subsection*{Open questions}
+
+The first two versions of this paper asked, as Open Question~6.1, for how many $e$-folds $\Delta N=\ln(a_\Sigma(t_2)/a_\Sigma(t_1))$ a smooth dust spacetime with $\Lambda=0$ and $\rho\ge0$ on a closed slice can accelerate. D'Ambrosio~\cite{DAmbrosio2026} has shown that there is no upper bound. A single flat vacuum spacetime accelerates for infinitely many $e$-folds, with $q_\Sigma\to0$, and on every closed orientable hyperbolic $3$-manifold there are, for each $N$, solutions with $\rho>0$ that accelerate for more than $N$ $e$-folds. The acceleration has to be weak for this. If $q_\Sigma\le-\delta<0$ throughout, then $\Delta N\le\ln\delta/(\delta-1)$, read as $1$ for $\delta=1$~\cite[Section~9.1, Theorem~9 and Proposition~8]{DAmbrosio2026}.
+
+\setcounter{conjecture}{1}
+\begin{question}\label{q:four}
+By how much can the volume grow while it accelerates, if the first slice is a conformally flat three-torus with positive density? By Corollary~\ref{cor:conformal_sup} the ratio $X_0$ of backreaction to $4\pi G$ times the mean density is less than $4$ on this slice. We saw in Section~\ref{sec:evolution} that the acceleration ends when the volume has grown by about the factor $X_0$, and exactly by this factor if the curvature does not drift. The drift can carry the volume further. In the example of Appendix~\ref{app:planar}, $X_0=3.62$ and the volume grows by the factor $4.05$. We do not know whether there is an upper bound.
+\end{question}
+
+\begin{question}
+Can dust with $\rho>0$ and $\Lambda=0$ on a three-torus accelerate for arbitrarily many $e$-folds? The long examples of D'Ambrosio live on hyperbolic manifolds. The longest acceleration on a torus that we know of is the one in Appendix~\ref{app:planar}, with $0.466$ $e$-folds.
+\end{question}
+
+\begin{question}
+What is the largest number of $e$-folds during which $q_\Sigma\le-\delta$ is possible? It is at most $\ln\delta/(\delta-1)$ by the result quoted above. From the classification in~\cite[Theorem~1]{DAmbrosio2026} one can deduce that it is at least $\tfrac13\ln(1+2/\delta)$, by mixing a small share of an empty expanding universe with a static one. For $\delta=\tfrac12$ the two numbers are $1.39$ and $0.54$.
+\end{question}
+
+\begin{question}
+Theorem~\ref{thm:master} concerns averages over a slice of space. Is there a sharp inequality of this kind for averages over the past light cone of an observer, on which measured distances depend?
+\end{question}
+
+\appendix
+\section{Remaining proofs}\label{app:proofs}
+\subsection*{The explicit data of Theorem~\ref{thm:accel}(2)}
+The metric, the expansion and the shear are those of the theorem, and $x=\cos z$. Expanding $6(16\pi G\rho) = 6(\Rcal + \tfrac{2}{3}\theta^2 - s_1^2 - s_2^2 - s_3^2)$ as a polynomial in $x = \cos z$ gives
+\[
+P(x) = 1344 + 2240x - 1264x^2 - 1280x^3 + 8768x^4 + 14720x^5 + 12544x^6 + 7680x^7 + 2304x^8.
+\]
+Substituting $x = \pm y/(1+y)$ ($y \ge 0$) and clearing $(1+y)^8$ yields strictly positive ascending coefficient lists:
+\begin{align*}
+(1+y)^8 P\!\left(+\frac{y}{1+y}\right) &: (1344, 12992, 52048, 113440, 155888, 165376, 162224, 124448, 47056),\\
+(1+y)^8 P\!\left(-\frac{y}{1+y}\right) &: (1344, 8512, 20688, 21920, 11888, 4736, 5424, 2208, 336),
+\end{align*}
+for $x \in [0, 1)$ and $x \in (-1, 0]$, respectively, with endpoints $P(-1) = 336 > 0$ and $P(1) = 47056 > 0$; thus $\rho(z) > 0$ everywhere on $[0, 2\pi)$. Moreover, since $\Rcal \le 0$ and $\rho > 0$, the Hamiltonian constraint excludes $\theta = 0$, so connectedness and $\avg{\theta}_\Sigma = 37 > 0$ imply $\theta(z) > 0$ everywhere (no initially contracting regions). Expanding in Fourier harmonics gives
+\[
+\theta(z) = 37 + 40\cos z + 20\cos 2z + 10\cos 3z + 3\cos 4z,
+\qquad
+\phi'(z) = 40\sin z + 10\sin 2z + \tfrac{10}{3}\sin 3z + \tfrac{3}{4}\sin 4z,
+\]
+and the shear is purely longitudinal with York vector $W = -\tfrac{1}{4}\mu\,\partial_z$. Elementary trigonometric integration immediately yields $\Var_\Sigma(\theta) = \tfrac{2109}{2}$, $\avg{|\sigma|^2}_\Sigma = \tfrac{560}{3}$, $\avg{\Rcal}_\Sigma = -4$, $\Kcal_\phi = -\tfrac{151561}{75924}$, and~\eqref{eq:analytic_witness}.
+
+\subsection*{Bounded regions}
+\begin{proof}[Proof of Theorem~\ref{thm:reilly}]
+Integrating $\sigma_{ij}S^{ij} = 2\sigma_{ij}D^i D^j\phi$ by parts on $\Dcal$ with outward unit normal $\nu^i$ and applying $\partial_\nu\phi = 0$ on $\partial\Dcal$ together with $D^j\sigma_{ij} = \tfrac{2}{3}D_i\theta$ gives
+\[
+\int_\Dcal \sigma_{ij}S^{ij}\,dV = 2\int_{\partial\Dcal}\sigma_{ij}\nu^j D^i\phi\,dA - \frac{4}{3}\int_\Dcal (D_i\theta)D^i\phi\,dV = V_\Dcal\left(\frac{4}{3}\Var_\Dcal(\theta) + 2 B_\sigma\right).
+\]
+Hence when $B_\sigma < 0$ (with $-\tfrac{4}{3}\Var_\Dcal(\theta) < 2 B_\sigma < 0$), the squared pairing factor $(1 + \tfrac{3 B_\sigma}{2\Var_\Dcal(\theta)})^2 < 1$ relaxes the shear floor and allows $\Qcal_\Dcal > 0$ even when $\Kcal_\phi^\Dcal = \Hcal_\phi^{\partial\Dcal} = 0$. Integrating the Bochner identity~\eqref{eq:bochner_pt} over $\Dcal$ with $\partial_\nu\phi = 0$ (Reilly's formula~\cite{Reilly1977}, using $(D^2\phi)(\nu, \nabla^{\partial}\phi) = -h(\nabla^{\partial}\phi, \nabla^{\partial}\phi)$) gives $\int_\Dcal |S|^2\,dV = \tfrac{8}{3}V_\Dcal\Var_\Dcal(\theta)[1 - \tfrac{3}{2}(\Kcal_\phi^\Dcal + \Hcal_\phi^{\partial\Dcal})]$. Cauchy--Schwarz yields~\eqref{eq:reilly_bound}.
+\end{proof}
+
+\section{A conformally flat torus that accelerates beyond the factor 4}\label{app:planar}
+Let the first slice have the metric $e^{-2v}(dx^2+dy^2+dz^2)$, where $v=3\,(1-\cos(x/2))$ for $0\le x\le2\pi$ and $v=6$ for $2\pi\le x\le2\pi+20$, continued as an even function of period $4\pi+40$. We look for a solution
+\[
+-dt^2+X^2dx^2+Y^2(dy^2+dz^2),\qquad (\partial_tY)^2=\frac{2m}{Y}+(\partial_xv)^2,\qquad m=0.13+10^{-4}(6-v),
+\]
+with $X=Y=e^{-v}$ and $\partial_tY>0$ on the first slice. For $x\le2\pi$ the momentum constraint gives $X=-\partial Y/\partial v$ at all times. On the flat part we take $\partial_tX=\tfrac12\partial_tY$ at the start. Then $8\pi G\rho$ is $2\cdot10^{-4}e^{3v}$ for $x\le2\pi$ and $0.52\,e^{18}$ on the flat part, so the density is positive. At the edges between the two parts the second derivative of $v$ and $\partial_tX$ jump. Smoothing them on a short interval keeps $\rho>0$ and changes the volume and its first two time derivatives as little as we like.
+
+On the first slice $X_0=3.62$. The volume is a single integral over $x$ of explicit functions. It grows by the factor $4.05$ before the acceleration ends, which is $0.466$ $e$-folds. Up to then $X$ stays positive, so no shells of dust cross. We computed this by integrating the equations in time, and independently from the parametric solution for $Y$ with $40$ digits.
+
+\section{Conventions and residuals}\label{app:specs}
+All computations on tori use $\mathbb{T}^3=[0,2\pi)^3$ with a uniform periodic grid of spacing $2\pi/N$ in each direction. Derivatives are spectral, and the Nyquist mode is set to zero in odd derivatives. Norms are root mean squares with respect to the volume, $\|F\|=\avg{F^2}_\Sigma^{1/2}$ for functions and $\|v\|=\avg{\gamma^{ij}v_iv_j}_\Sigma^{1/2}$ for covector fields. We measure the error in the constraints~\eqref{eq:ham} and~\eqref{eq:mom} by
+\[
+\Hcal_{\mathrm{rel}}=\frac{\|\Rcal+\tfrac23\theta^2-|\sigma|^2-16\pi G\rho\|}{\avg{(16\pi G\rho)^2+(\tfrac23\theta^2)^2+\Rcal^2}_\Sigma^{1/2}},
+\qquad
+\mathcal{M}_{\mathrm{rel}}=\frac{\|M\|}{\|\tfrac23D\theta-8\pi G j\|},
+\qquad
+M_i=D^j\sigma_{ij}-\tfrac23D_i\theta+8\pi G j_i .
+\]
+
+In the evolution runs we also split the shear numerically. We solve $D^j(LW)_{ij}=\tfrac23D_i\theta$ and call $\sigma^L=LW$ the longitudinal part and $\sigma^{\TT}=\sigma-LW$ the TT part. If $r_i=D^j(LW)_{ij}-\tfrac23D_i\theta$ is the residual of this equation, then
+\[
+D^j\sigma^{\TT}_{ij}=M_i-r_i ,
+\]
+so the computed TT part is divergence-free up to the difference of two small residuals. The inner product $\avg{\sigma^L_{ij}\sigma^{\TT\,ij}}_\Sigma$ is at most $1.55\times10^{-8}$ in absolute value at all stored times.
+
+\section{The constraint solver and its test cases}\label{app:atlas}
+For a given metric and expansion rate we find the longitudinal shear $\sigma^L=LX$ from the elliptic equation $D^j(LX)_{ij}=\tfrac23D_i\theta-8\pi Gj_i$, where
+\[
+(LX)_{ij}=X^k\partial_k\gamma_{ij}+\gamma_{jk}\partial_iX^k+\gamma_{ik}\partial_jX^k-\tfrac23\gamma_{ij}\bigl(\partial_kX^k+X^k\partial_k\ln\sqrt\gamma\bigr).
+\]
+We discretize $L$ with spectral derivatives and take the exact adjoint of the discrete operator for the divergence, so that the discrete problem is self-adjoint even when the metric is not diagonal. Spheres are treated by Gauss--Legendre quadrature with $128$ points, hyperbolic manifolds by the formula~\eqref{eq:spaceform_exact}, and the box of Theorem~\ref{thm:reilly} by a discrete cosine transform. Table~\ref{tab:elliptic} lists the cases.
+
+\begin{table}[t]
+\centering
+\caption{Computed slices compared with the bounds of Section~\ref{sec:theorems}. The column $B$ is the bound of Theorem~\ref{thm:master}, or of Theorem~\ref{thm:fluid} in the last three rows, where $j_i\ne0$ and $q_\Sigma$ is not defined by the dust equations. The last column is $\mathcal{M}_{\mathrm{rel}}$.}
+\label{tab:elliptic}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Slice & $N$ & $\Kcal_\phi$ & $\Jcal_\phi$ & $\Qcal_\Sigma$ & Bound $B$ & $q_\Sigma$ & residual \\
+\midrule
+Flat torus & 32 & $0.0000$ & $0.00$ & $5.6\!\times\!10^{-17}$ & $0.0000$ & $+0.5000$ & $1.3\!\times\!10^{-14}$ \\
+Unit sphere, $\ell=1$ & -- & $2/3$ & $0.00$ & \multicolumn{2}{c}{$\avg{|S|^2}=4.9\!\times\!10^{-16}$} & -- & no solution \\
+Unit sphere, $\ell=2,3,4$ & -- & $\frac{1}{4},\frac{2}{15},\frac{1}{12}$ & $0.00$ & \multicolumn{2}{c}{$\Qcal/\Var=-\frac{2}{5},-\frac{1}{6},-\frac{2}{21}$ (equality)} & $>0.5$ & -- \\
+Hyperbolic, $\lambda=1$ & -- & $-2.0000$ & $0.00$ & $+0.500\,\Var$ & $+0.500\,\Var$ & $<0.5$ & -- \\
+Conformally flat, one-dimensional & 32 & $+0.3405$ & $0.00$ & $-0.0343$ & $-0.0340$ & $+0.5001$ & $4.6\!\times\!10^{-12}$ \\
+Conformally flat, three-dimensional & 32 & $+0.3699$ & $0.00$ & $-0.8605$ & $-0.7206$ & $+0.5051$ & $3.5\!\times\!10^{-9}$ \\
+Explicit data of Theorem~\ref{thm:accel}(2) & 32 & $-1.9962$ & $0.00$ & $+516.33$ & $+527.00$ & $-0.3508$ & $8.9\!\times\!10^{-14}$ \\
+Sol-type, $A=0.2$, $s=3$ & 32 & $-0.0194$ & $0.00$ & $+117.80$ & $+118.05$ & $+0.4796$ & $7.5\!\times\!10^{-14}$ \\
+Sol-type, $A=2.0$, $s=3$ & 32 & $-1.9435$ & $0.00$ & $+3028.6$ & $+3103.1$ & $-0.3912$ & $7.3\!\times\!10^{-14}$ \\
+Sol-type, $A=2.2$, $s=3$ & 32 & $-2.3516$ & $0.00$ & $+3173.0$ & $+3247.1$ & $-0.4848$ & $9.3\!\times\!10^{-14}$ \\
+No symmetry, $s_h=0.6$ & 32 & $-0.1637$ & $0.00$ & $-0.2654$ & $+0.0937$ & $+0.5387$ & $3.1\!\times\!10^{-12}$ \\
+No symmetry, $s_h=0.6$ & 48 & $-0.1637$ & $0.00$ & $-0.2654$ & $+0.0937$ & $+0.5386$ & $5.6\!\times\!10^{-13}$ \\
+No symmetry, $s_h=0.6$ & 64 & $-0.1637$ & $0.00$ & $-0.2654$ & $+0.0937$ & $+0.5386$ & $1.0\!\times\!10^{-12}$ \\
+No symmetry, $s_h=1.1$ & 32 & $-0.7120$ & $0.00$ & $-0.0887$ & $+0.2407$ & $+0.4963$ & $9.9\!\times\!10^{-8}$ \\
+No symmetry, asymmetric void & 32 & $-0.6872$ & $0.00$ & $+133.06$ & $+481.66$ & $+0.4550$ & $3.0\!\times\!10^{-7}$ \\
+Flat torus, $j_i\ne0$ & 32 & $0.0000$ & $-0.60$ & $+0.3934$ & $+0.3934$ & -- & $1.5\!\times\!10^{-14}$ \\
+No symmetry, $j_i\ne0$ & 32 & $-0.1637$ & $-0.45$ & $+0.2511$ & $+0.3597$ & -- & $3.1\!\times\!10^{-12}$ \\
+No symmetry, $j_i\ne0$ & 32 & $-0.1637$ & $+0.45$ & $-1.0818$ & $-0.3268$ & -- & $3.1\!\times\!10^{-12}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\smallskip
+\noindent\emph{Conformally flat tori.} In the one-dimensional case $\psi$ takes values between $0.4$ and $2.5$, so that $\psi^4$ varies by a factor of about $1500$. Remark~\ref{rem:schoenyau} gives a condition without which the momentum constraint has no solution. We violated it on purpose, with $\int_{\mathbb{T}^3}\psi^6(\tfrac23\partial_x\theta)\,d^3x=-2.018$, and the solver did not converge.
+
+\smallskip
+\noindent\emph{Weak potentials.} In Figure~\ref{fig:sat_weak}(b) we take
+\[
+F=\cos x+0.8\cos y+0.6\cos z+0.4\cos(2x)\cos y ,
+\]
+which changes sign under the translation by $(\pi,\pi,\pi)$, and $\theta-\avg{\theta}_\Sigma=-\Delta_0F+\avg{\Delta_0F}_\Sigma$. We find $\Kcal_\phi\approx3.690\,\varepsilon^2$. At $\varepsilon=0.05$ the factor is $3.647$, because terms of order $\varepsilon^4$ enter. If $\phi$ is exactly proportional to $\Phi$, as in Proposition~\ref{prop:weakfield}(1), the leading factor for this $F$ is $\tfrac{3057}{2500}=1.2228$.
+
+\smallskip
+\noindent\emph{Tori without symmetry.} The metrics are $\gamma_{ij}=\psi^4[\exp H]_{ij}$ with $\psi=1+\tfrac{c_f}{3}(\cos x+\cos y+\cos z)$ and a trace-free symmetric matrix $H$ whose entries are
+\begin{gather*}
+H_{xx}=s_h\bigl[\sin z+\tfrac12\cos(x+y)\bigr],\qquad H_{yy}=s_h\bigl[-\sin z+\tfrac12\sin(y-x)\bigr],\\
+H_{zz}=-(H_{xx}+H_{yy}),\qquad H_{xy}=H_{yx}=0.4\,s_h\cos(z-x),
+\end{gather*}
+and zero otherwise. For $s_h=0.6$ and $c_f=0.25$ the values $\Qcal_\Sigma=-0.26542$ and $B=0.09367$ agree to twelve digits on the three grids.
+
+\smallskip
+\noindent\emph{The Sol-type family.} The expansion rate is $\theta=\avg{\theta}_\Sigma+12\,(e^{s\cos z}-I_0(s))$ with the Bessel function $I_0$, and $\theta=\avg{\theta}_\Sigma+12\cos z$ for $s=0$. We choose $\avg{\theta}_\Sigma$ such that the smallest value of $16\pi G\rho$ at $4096$ points is $1$. The residual is at most $1.21\times10^{-13}$ for all $30$ slices. For the explicit data of Theorem~\ref{thm:accel}(2) the computed value of $q_\Sigma$ differs from $-1921/5476$ by $8.8\times10^{-14}$.
+
+\smallskip
+\noindent\emph{The box.} The numbers in Figure~\ref{fig:fluid_reilly}(b) belong to $64^3$ points in the box. From $32^3$ to $64^3$ points the error in the integration by parts drops from $5.90\times10^{-4}$ to $1.48\times10^{-4}$, as expected for a method of second order.
+
+\section{The evolution runs}\label{app:evolution}
+We integrate~\eqref{eq:adm_dust} with the Runge--Kutta method of fourth order. Table~\ref{tab:evolution} lists the seven runs. Runs~1 and~2 start from the same Sol-type data on two different grids, with $A=1.8$ and $\theta=32.875611+10\,(e^{2\cos z}-I_0(2))$. Run~3 starts from the explicit data of Theorem~\ref{thm:accel}(2). In Run~4 we add $7$ to the expansion rate of Run~3, and in Run~5 we add to the data of Run~4 the constant TT shear $\sigma_{xy}=9$, for which $|\sigma^{\TT}|^2=162$. These five runs use the full three-dimensional equations, although their data depend on $z$ only. Runs~6 and~7 depend on all three coordinates. Run~6 has $\psi=1.2+0.2(\cos x+\cos y+\cos z)$ and $\theta=c-1.2(\cos x+\cos y+\cos z)$. Run~7 has the metric of Appendix~\ref{app:atlas} for tori without symmetry, with $s_h=0.7$ and $c_f=0.2$, and $\theta=c+1.5\sin z-0.8(\cos x+\cos y)$. In both runs the constant $c$ is chosen such that the smallest value of $16\pi G\rho$ on the grid is $2$.
+
+The time step is $2.5\times10^{-4}$ in Runs~1, 2, 4 and~5, $2\times10^{-4}$ in Run~3, and $2\times10^{-3}$ in Runs~6 and~7. The runs end at $t=0.064$ (Runs~1 and~2), $0.0512$ (Run~3), $0.048$ (Runs~4 and~5), $0.24$ (Run~6) and $0.192$ (Run~7).
+
+\begin{table}[t]
+\centering
+\caption{The evolution runs. The scale factor starts at $1$, and $a_{\mathrm{end}}$ is its value when the acceleration ends. The last two columns give the largest residuals while the volume accelerates and during the whole run.}
+\label{tab:evolution}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}clrrrcrrll@{}}
+\toprule
+Run & Initial data & $N$ & $\min16\pi G\rho$ & last $a_\Sigma$ & $q_\Sigma$, first and last & $a_{\mathrm{end}}$ & $\max\avg{|\sigma^{\TT}|^2}$ & $\Hcal_{\mathrm{rel}}$ & $\mathcal{M}_{\mathrm{rel}}$ \\
+\midrule
+1 & Sol-type & 48 & $2.91$ & $1.67$ & $-0.079,\ 0.401$ & $1.037$ & $2.78$ & $2\!\cdot\!10^{-11}$, $2\!\cdot\!10^{-6}$ & $4\!\cdot\!10^{-11}$, $4\!\cdot\!10^{-5}$ \\
+2 & as Run 1 & 64 & $2.91$ & $1.67$ & $-0.079,\ 0.401$ & $1.037$ & $2.78$ & $1\!\cdot\!10^{-11}$, $2\!\cdot\!10^{-8}$ & $3\!\cdot\!10^{-11}$, $5\!\cdot\!10^{-7}$ \\
+3 & Theorem~\ref{thm:accel}(2) & 64 & $33.74$ & $1.63$ & $-0.351,\ 0.360$ & $1.132$ & $3.98$ & $2\!\cdot\!10^{-11}$, $1\!\cdot\!10^{-7}$ & $5\!\cdot\!10^{-11}$, $3\!\cdot\!10^{-6}$ \\
+4 & Run 3, $\theta+7$ & 64 & $178.0$ & $1.67$ & $-0.102,\ 0.400$ & $1.047$ & $2.93$ & $4\!\cdot\!10^{-11}$, $2\!\cdot\!10^{-8}$ & $9\!\cdot\!10^{-11}$, $6\!\cdot\!10^{-7}$ \\
+5 & Run 4, TT shear & 64 & $15.99$ & $1.66$ & $\phantom{-}0.087,\ 0.422$ & -- & $162.0$ & \phantom{$2\!\cdot\!10^{-11}$, }$4\!\cdot\!10^{-8}$ & \phantom{$2\!\cdot\!10^{-11}$, }$1\!\cdot\!10^{-6}$ \\
+6 & conformally flat & 32 & $2.00$ & $1.35$ & $\phantom{-}0.589,\ 0.542$ & -- & $0.0025$ & \phantom{$2\!\cdot\!10^{-11}$, }$6\!\cdot\!10^{-9}$ & \phantom{$2\!\cdot\!10^{-11}$, }$4\!\cdot\!10^{-7}$ \\
+7 & no symmetry & 32 & $2.00$ & $1.28$ & $\phantom{-}0.522,\ 0.507$ & -- & $0.0098$ & \phantom{$2\!\cdot\!10^{-11}$, }$5\!\cdot\!10^{-11}$ & \phantom{$2\!\cdot\!10^{-11}$, }$5\!\cdot\!10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\smallskip
+\noindent\emph{Positive density.} For Run~3 the initial density is positive by Theorem~\ref{thm:accel}(2), and Run~4 has a larger density. For Run~5 we have $6(16\pi G\rho)=P(x)+56\,\theta(x)-776$ with $x=\cos z$ and the polynomial $P$ of Appendix~\ref{app:proofs}. This is positive on $[-1,1]$ by the same substitution. For Runs~1 and~2 the positivity was checked at $4096$ points, and for Runs~6 and~7 on the grid.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig_residuals.pdf}
+\caption{Relative residual $\Hcal_{\mathrm{rel}}$ of the Hamiltonian constraint in five of the runs. Runs~1 and~2 have the same initial data, on $48^3$ and on $64^3$ grid points.}
+\label{fig:residuals}
+\end{figure}
+
+\smallskip
+\noindent\emph{Accuracy.} For a homogeneous dust universe the program reproduces the exact scale factor $(1+\tfrac32H_0t)^{2/3}$ to $1.6\times10^{-12}$. In Runs~1 and~2 the values of $q_\Sigma$ differ by at most $2.4\times10^{-13}$, while the residuals drop by a factor of about $90$ on the finer grid (Figure~\ref{fig:residuals}). Halving the time step in Runs~2 and~3 changes $q_\Sigma$ by at most $4.8\times10^{-11}$ and the scale factor at the end of the acceleration by at most $5.1\times10^{-6}$. We also computed $q_\Sigma$ from second differences of the stored values of $a_\Sigma$. In Runs~1 to~5 this agrees with~\eqref{eq:qeff} to $3.5\times10^{-3}$, and Buchert's identity~\eqref{eq:buchert_integ} holds to a relative error of at most $9.5\times10^{-3}$, both limited by the spacing of the stored times.
+
+\smallskip
+\noindent\emph{Shell crossing.} A crossing of dust shells would show as a zero of $\det\gamma$. In the accelerating runs the smallest value of $\sqrt{\det\gamma}$ over the grid starts at $1$ and increases from each stored time to the next, to $1.85$ in Run~2 and to $1.58$ in Run~3.
+
+\section{Independent recomputation}\label{app:replication}
+A second program, which shares no code with the first, repeats the main computations. It recomputes the twelve numerically solved cases of Table~\ref{tab:elliptic} outside the Sol-type family of Figure~\ref{fig:sol_phase}, and it checks the density of all $30$ slices in that family. It tests Theorem~\ref{thm:master} on $100$ random curved metrics and finds no violation. When the momentum constraint is violated on purpose, the bound fails, as it should. The second program also repeats Runs~2 to~5 on the same grid and with the same time step. It agrees with the first to $6.6\times10^{-15}$ in $q_\Sigma$ and to $6.7\times10^{-16}$ in $a_\Sigma$. A separate computation of Run~3 up to $t=0.02$, with a smaller time step and other variables, agrees to $4.6\times10^{-11}$ in $q_\Sigma$.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BentivegnaBruni2016} E.~Bentivegna and M.~Bruni, Effects of nonlinear inhomogeneity on the cosmic expansion with numerical relativity, \emph{Phys. Rev. Lett.} \textbf{116}, 251302 (2016), doi:10.1103/PhysRevLett.116.251302.
+\bibitem{BrendleMarques2010} S.~Brendle and F.~C.~Marques, Recent progress on the Yamabe problem, arXiv:1010.4960 (2010).
+\bibitem{BuchertEhlers1997} T.~Buchert and J.~Ehlers, Averaging inhomogeneous Newtonian cosmologies, \emph{Astron. Astrophys.} \textbf{320}, 1--7 (1997), doi:10.48550/arXiv.astro-ph/9510056.
+\bibitem{Buchert2000} T.~Buchert, On average properties of inhomogeneous fluids in general relativity: dust cosmologies, \emph{Gen. Rel. Grav.} \textbf{32}, 105--125 (2000), doi:10.1023/A:1001800617177.
+\bibitem{BuchertCarfora2008} T.~Buchert and M.~Carfora, On the curvature of the present-day Universe, \emph{Class. Quantum Grav.} \textbf{25}, 195001 (2008), doi:10.1088/0264-9381/25/19/195001.
+\bibitem{BuchertRasanen2012} T.~Buchert and S.~R\"as\"anen, Backreaction in late-time cosmology, \emph{Annu. Rev. Nucl. Part. Sci.} \textbf{62}, 57--79 (2012), doi:10.1146/annurev.nucl.012809.104435.
+\bibitem{Buchert2015} T.~Buchert et al., Is there proof that backreaction of inhomogeneities is irrelevant in cosmology?, \emph{Class. Quantum Grav.} \textbf{32}, 215021 (2015), doi:10.1088/0264-9381/32/21/215021.
+\bibitem{BuchertMourierRoy2020} T.~Buchert, P.~Mourier, and X.~Roy, On average properties of inhomogeneous fluids in general relativity III: general fluid cosmologies, \emph{Gen. Rel. Grav.} \textbf{52}, 27 (2020), doi:10.1007/s10714-020-02670-6.
+\bibitem{Cheng2014} X.~Cheng, An almost-Schur type lemma for symmetric $(2,0)$ tensors and applications, \emph{Pacific J. Math.} \textbf{267}, 325--340 (2014), doi:10.2140/pjm.2014.267.325.
+\bibitem{ChoquetFriedrich2006} Y.~Choquet-Bruhat and H.~Friedrich, Motion of isolated bodies, \emph{Class. Quantum Grav.} \textbf{23}, 5941--5949 (2006), doi:10.1088/0264-9381/23/20/015.
+\bibitem{ChuangGuHwang2008} C.-H.~Chuang, J.-A.~Gu, and W.-Y.~P.~Hwang, Inhomogeneity-induced cosmic acceleration in a dust universe, \emph{Class. Quantum Grav.} \textbf{25}, 175001 (2008), doi:10.1088/0264-9381/25/17/175001.
+\bibitem{Clarkson2011} C.~Clarkson, G.~Ellis, J.~Larena, and O.~Umeh, Does the growth of structure affect our dynamical models of the Universe? The averaging, backreaction, and fitting problems in cosmology, \emph{Rep. Prog. Phys.} \textbf{74}, 112901 (2011), doi:10.1088/0034-4885/74/11/112901.
+\bibitem{CliftonSussman2019} T.~Clifton and R.~A.~Sussman, Cosmological backreaction in spherical and plane symmetric dust-filled space-times, \emph{Class. Quantum Grav.} \textbf{36}, 205004 (2019), doi:10.1088/1361-6382/ab3a14.
+\bibitem{Coley2017} A.~A.~Coley, Open problems in mathematical physics, \emph{Phys. Scr.} \textbf{92}, 093003 (2017), doi:10.1088/1402-4896/aa83c1.
+\bibitem{DAmbrosio2026} I.~D'Ambrosio, Which expansion histories can irrotational dust produce at vanishing shear?, preprint (December 29, 2026), \url{https://hexagonmath.org/pdf/2612.11333v1}
+\bibitem{Galoppo2026} M.~Galoppo, T.~Buchert, and P.~Mourier, Backreaction and the role of spatial curvature in the cosmic neighborhood, \emph{Astrophys. J. Lett.} \textbf{1002}, L39 (2026), doi:10.3847/2041-8213/ae5f73.
+\bibitem{Giblin2016} J.~T.~Giblin, Jr., J.~B.~Mertens, and G.~D.~Starkman, Departures from the Friedmann--Lema\^itre--Robertson--Walker cosmological model in an inhomogeneous universe: a numerical examination, \emph{Phys. Rev. Lett.} \textbf{116}, 251301 (2016), doi:10.1103/PhysRevLett.116.251301.
+\bibitem{GreenWald2011} S.~R.~Green and R.~M.~Wald, New framework for analyzing the effects of small scale inhomogeneities in cosmology, \emph{Phys. Rev. D} \textbf{83}, 084020 (2011), doi:10.1103/PhysRevD.83.084020.
+\bibitem{GreenWald2014} S.~R.~Green and R.~M.~Wald, How well is our universe described by an FLRW model?, \emph{Class. Quantum Grav.} \textbf{31}, 234003 (2014), doi:10.1088/0264-9381/31/23/234003.
+\bibitem{Ho2014} P.~T.~Ho, Almost Schur lemma for manifolds with boundary, \emph{Differential Geom. Appl.} \textbf{32}, 97--112 (2014), doi:10.1016/j.difgeo.2013.11.006.
+\bibitem{IshibashiWald2006} A.~Ishibashi and R.~M.~Wald, Can the acceleration of our universe be explained by the effects of inhomogeneities?, \emph{Class. Quantum Grav.} \textbf{23}, 235--250 (2006), doi:10.1088/0264-9381/23/1/012.
+\bibitem{Kai2007} T.~Kai, H.~Kozaki, K.-i.~Nakao, Y.~Nambu, and C.-M.~Yoo, Can inhomogeneities accelerate the cosmic volume expansion?, \emph{Prog. Theor. Phys.} \textbf{117}, 229--240 (2007), doi:10.1143/PTP.117.229.
+\bibitem{Euclid2009} R.~Laureijs et al., Euclid Assessment Study Report for the ESA Cosmic Visions, ESA/SRE(2009)2, arXiv:0912.0914 (2009).
+\bibitem{DeLellisTopping2012} C.~De~Lellis and P.~M.~Topping, Almost-Schur lemma, \emph{Calc. Var. Partial Differential Equations} \textbf{43}, 347--354 (2012), doi:10.1007/s00526-011-0413-z.
+\bibitem{Macpherson2019} H.~J.~Macpherson, D.~J.~Price, and P.~D.~Lasky, Einstein's universe: cosmological structure formation in numerical relativity, \emph{Phys. Rev. D} \textbf{99}, 063522 (2019), doi:10.1103/PhysRevD.99.063522.
+\bibitem{Maeda2026} Y.~Maeda, Can lumps imitate dark energy? Theorems on cosmic backreaction, preprint (December 27, 2026), doi:10.5281/zenodo.25685210.
+\bibitem{NambuTanimoto2005} Y.~Nambu and M.~Tanimoto, Accelerating universe via spatial averaging, arXiv:gr-qc/0507057 (2005).
+\bibitem{Obata1962} M.~Obata, Certain conditions for a Riemannian manifold to be isometric with a sphere, \emph{J. Math. Soc. Japan} \textbf{14}, 333--340 (1962), doi:10.2969/jmsj/01430333.
+\bibitem{Osano2026} B.~Osano, Non-perturbative bounds on cosmological backreaction, the non-linear scale, and gauge-invariant mutual information from the matter power spectrum, arXiv:2606.08764 (2026).
+\bibitem{Ota2022} A.~Ota, H.~J.~Macpherson, and W.~R.~Coulton, Covariant transverse-traceless projection for secondary gravitational waves, \emph{Phys. Rev. D} \textbf{106}, 063521 (2022), doi:10.1103/PhysRevD.106.063521.
+\bibitem{Rasanen2011} S.~R\"as\"anen, Backreaction: directions of progress, \emph{Class. Quantum Grav.} \textbf{28}, 164008 (2011), doi:10.1088/0264-9381/28/16/164008.
+\bibitem{Reilly1977} R.~C.~Reilly, Applications of the Hessian operator in a Riemannian manifold, \emph{Indiana Univ. Math. J.} \textbf{26}, 459--472 (1977), doi:10.1512/iumj.1977.26.26036.
+\bibitem{SchoenYau1979} R.~Schoen and S.-T.~Yau, Existence of incompressible minimal surfaces and the topology of three dimensional manifolds with non-negative scalar curvature, \emph{Ann. of Math.} \textbf{110}, 127--142 (1979), doi:10.2307/1971247.
+\bibitem{Sussman2008} R.~A.~Sussman, Quasi-local variables, non-linear perturbations and back-reaction in spherically symmetric spacetimes, arXiv:0809.3314 (2008).
+\bibitem{Sussman2011} R.~A.~Sussman, Back-reaction and effective acceleration in generic LTB dust models, \emph{Class. Quantum Grav.} \textbf{28}, 235002 (2011), doi:10.1088/0264-9381/28/23/235002.
+\bibitem{Vigneron2022} Q.~Vigneron, Is backreaction in cosmology a relativistic effect? On the need for an extension of Newton's theory to non-Euclidean topologies, \emph{Phys. Rev. D} \textbf{105}, 043524 (2022), doi:10.1103/PhysRevD.105.043524.
+\bibitem{York1973} J.~W.~York, Jr., Conformally invariant orthogonal decomposition of symmetric tensors on Riemannian manifolds and the initial-value problem of general relativity, \emph{J. Math. Phys.} \textbf{14}, 456--464 (1973), doi:10.1063/1.1666338.
+\end{thebibliography}
+
+\end{document}
